@@ -1,8 +1,11 @@
 These are blog postings that describe the thought process and investigation that led to this project.
 
 [First Thoughts](https://www.leferguson.com/musicalpi-piano-sheet-music-display-first-look/)
+
 [Javascript version](https://www.leferguson.com/musicalpi-piano-sheet-music-display-javascript-version/)
+
 [Initial QT Version ](https://www.leferguson.com/musicalpi-qt-version-starts/)
+
 [Running the QT Version](https://www.leferguson.com/musicalpi-piano-sheet-music-display-qt-version-runs/)
 
 And in this Wiki: 
