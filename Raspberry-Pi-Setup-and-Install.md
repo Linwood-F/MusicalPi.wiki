@@ -119,5 +119,8 @@ Finally it is handy to have the application listed in the menus and on the deskt
     ln ~/.config/autostart/MusicalPi.desktop  ~/Desktop/MusicalPi.desktop
     chmod +x  ~/.config/autostart/MusicalPi.desktop
 
-More to come....
+##Reboot and try it
 
+Hopefully it will start and run, and see the library.
+
+Note that the above also should set up QTCreator so you could in theory edit on the pi, or you can set up a development environment on a more capable system.
