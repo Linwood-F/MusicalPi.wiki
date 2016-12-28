@@ -95,7 +95,6 @@ I find the simplest is to place an entry for auto-start.
         Type=Application
         Path=/home/useraccount/MusicalPi
         Exec=/home/useraccount/MusicalPi/MusicalPi
-        Hidden=false
         X-MATE-Autostart-enabled=true
         Name=MusicalPi
         Comment=Sheet Music Reader
