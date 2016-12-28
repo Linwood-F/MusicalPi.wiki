@@ -99,7 +99,25 @@ I find the simplest is to place an entry for auto-start.
         Name=MusicalPi
         Comment=Sheet Music Reader
 
-This should automatically invoke the program on startup.  
+This should automatically invoke the program on startup. I also found that despite having everything I could find set up, Onboard would not routinely start on startup, and needed to be manually invoked. This seemed to work around it:
+ 
+    nano ~/.config/autostart/startOnboard.desktop    # create file and add lines as follows
+        #!/usr/bin/env xdg-open
+        [Desktop Entry]
+        Type=Application
+        Path=/home/ferguson/MusicalPi
+        Exec=/home/ferguson/MusicalPi/MusicalPi
+        X-MATE-Autostart-enabled=true
+        Name=MusicalPi
+        Comment=Sheet Music Reader
+        Icon=/home/ferguson/MusicalPi/MusicalPi.gif
+        Categories=Utility
+
+Finally it is handy to have the application listed in the menus and on the desktop, that can be done as follows.  The same file can be used for all three purposes. This puts it into the Utilities (Accessories) menu, you can adjust as you prefer: 
+
+    ln ~/.config/autostart/MusicalPi.desktop  ~/.local/share/applications/MusicalPi.desktop
+    ln ~/.config/autostart/MusicalPi.desktop  ~/Desktop/MusicalPi.desktop
+    chmod +x  ~/.config/autostart/MusicalPi.desktop
 
 More to come....
 
