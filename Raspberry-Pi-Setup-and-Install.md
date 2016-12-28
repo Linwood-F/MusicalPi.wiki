@@ -1,0 +1,90 @@
+These are the steps I used for my Pi setup. It contained a Dell Touchscreen hooked up via HDMI and USB, but no other outside hardware other than power; the Bluetooth and Wifi are used for connectivity.
+
+I chose Ubuntu Mate as the distribution; I liked the clean interface. I have no reason to think other distributions will not work, but have not tested any others.
+
+##Configure microSD Card
+
+- Download Ubuntu Mate for Pi (as of this writing here), I used 16.04.01
+
+- Export the download using 7Zip or other programs to the IMG file.
+
+- Copy the IMG file to the microSD; on Windows I used Win32 Disk Imager, this should produce a bootable disk on the Pi. There is lots of information on other alternatives on the Raspberry Pi site.
+
+- You may want a keyboard and mouse plugged in; I used just the touchscreen for this config, and it did not align properly out of the box due to a setting in the Mate distribution. To correct this, before you move on to the Pi itself, re-mount (if needed) the microSD.
+
+- Edit the config.text (in the root folder, or /boot if you already moved to the Pi and are trying to fix it later) and set disable_overscan to make the monitor fit properly (at least for mine), and also set hdmi_blanking=1 (it probably needs to be added) so it will support auto-powerdown mode on the monitor.
+
+- Put the card in the pi and boot.
+
+##Initial Pi Configuration
+
+- Go through the startup. To use the visual keyboard you need to choose that profile from the top right corner.
+
+- Set the computer name and ID, and set auto-login (so when the piano powers up it is available; if you prefer to have to log in that is fine also). 
+
+- After it boots the first time, due to a bug in the distribution, wifi is not available; reboot a second time.
+
+- Now you may need the keyboard; run this by using the universal access option from the left pulldown.
+
+- Run the Raspberry Pi information option from the Welcome screen, and look a page or so down and run the option to expand the disk space.
+
+- Now you should be able to select the wifi from the pull down menu on the top right, and connect. If entering a long password, you may not have time to do so with the touch keyboard, but you can edit the connection manually and enter the password there.
+
+- Once you get wifi connected it is likely easier to do the rest from a ssh terminal session.
+
+- Reboot so you get a clean book with full disk
+
+- Once back up, start a terminal session and enter ifconfig and get the IP (or get it from your DHCP server) 
+
+##Config Best Done from a Real Keyboard/Mouse (e.g. ssh session)
+
+- You can use the wifi connection manager and let it connect automatically, or it may be better to hardcode the wlan info at this point by editing the /etc/network/interfaces file: 
+
+        auto wlan0
+        iface wlan0 inet dhcp
+               wpa-ssid YOURSSID
+               wpa-psk YOURPASSWORD
+
+- If necessary put in a reservation.  You could also change the above to hard code the IP address in addition to the SSID/password.
+
+- Consider updating the Pi firmware, e.g. from [here](https://github.com/Hexxeh/rpi-update). 
+
+- Update the distribution: 
+
+        sudo apt-get update     # I found it necessary to reboot before this would unlock
+        sudo apt-get dist-upgrade
+
+- The following commands generally update the onboard keyboard, lock screen, etc.: 
+
+        gsettings set  org.mate.screensaver   lock-enabled      false
+        gsettings set  org.onboard.auto-show  enabled           true 
+        gsettings set  org.onboard.auto-show  hide-on-key-press false
+        gsettings set  org.onboard.window     docking-enabled   false
+        gsettings set  org.onboard            layout            "/usr/share/onboard/Full Keyboard.onboard"
+        dbus-launch gsettings set org.mate.interface accessibility true
+        dbus-launch gsettings set org.gnome.desktop.a11y.applications screen-keyboard-enabled false
+
+- To run the keyboard in auto-show mode you need accessibility enabled.  The above tries (and a few other things I attempted) would not work, so the very first time you activate Onboard (and you should now on the touchscreen), it will prompt to enable accessibility.  Do so and log out/in.
+
+- Install the software prerequisites:
+
+##Configure Calibre share
+
+- If you have Caibre on a windows system, set up a share for it.  This example points to a drive, and then lets the path be defined in the program; you could put to the explicit folder with Calibre in this as well, just adjust the code as appropriate for the path name.  This is not a terribly secure way to put in the password, but you can use other techniques if needed: 
+ 
+        sudo mkdir -p /mnt/hostname/t   
+        sudo nano  /etc/fstab      # and add the line:   
+            //hostname.domain/t /mnt/hostname/t cifs   username=yourwindowsname,password=yourwindowspassword,iocharset=utf8,sec=ntlm 0 0
+        mount -a   # check for errors   
+
+##Pull down software and build
+
+If you are using a development system, you may want to copy software from there to this system.  If not, you can just clone the git repository to this system and build directly.  The latter can be done like this:
+
+        git clone https://github.com/Linwood-F/MusicalPi.git
+        cd MusicalPi
+        qmake
+        make
+
+More to come....
+
