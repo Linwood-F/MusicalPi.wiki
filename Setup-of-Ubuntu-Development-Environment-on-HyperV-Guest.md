@@ -29,7 +29,7 @@ During initial configuration, after connecting to the guest, choose defaults exc
 - You can now SSH to it for further configuration which makes cut/paste and other features more usable.  Note that your SSH profile should include X11 forwarding. Do so, and:
 
         sudo apt-get dist-upgrade  
-        sudo apt-get git cifs-utils        # the latter needed of caliber is on a windows system (smb could be used)   
+        sudo apt-get install git cifs-utils    # the latter needed of caliber is on a windows system (smb could be used)   
         sudo apt-get install qtcreator qt5-default qt5-doc qt5-doc-html qtbase5-examples qtdeclarative5-dev libqt5sql5-sqlite libpoppler-qt5-dev  
 
 ##Configure Calibre share
