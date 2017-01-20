@@ -56,13 +56,13 @@ I chose Ubuntu Mate as the distribution; I liked the clean interface. I have no 
 
 - The following commands generally update the onboard keyboard, lock screen, etc.: 
 
-        sudo gsettings set  org.mate.screensaver   lock-enabled      false
-        sudo gsettings set  org.onboard.auto-show  enabled           true 
-        sudo gsettings set  org.onboard.auto-show  hide-on-key-press false
-        sudo gsettings set  org.onboard.window     docking-enabled   false
-        sudo gsettings set  org.onboard            layout            "/usr/share/onboard/Full Keyboard.onboard"
-        sudo dbus-launch gsettings set org.mate.interface accessibility true
-        sudo dbus-launch gsettings set org.gnome.desktop.a11y.applications screen-keyboard-enabled false
+        gsettings set  org.mate.screensaver   lock-enabled      false
+        gsettings set  org.onboard.auto-show  enabled           true 
+        gsettings set  org.onboard.auto-show  hide-on-key-press false
+        gsettings set  org.onboard.window     docking-enabled   false
+        gsettings set  org.onboard            layout            "/usr/share/onboard/Full Keyboard.onboard"
+        dbus-launch gsettings set org.mate.interface accessibility true
+        dbus-launch gsettings set org.gnome.desktop.a11y.applications screen-keyboard-enabled false
 
 - To run the keyboard in auto-show mode you need accessibility enabled.  The above tries (and a few other things I attempted) would not work, so the very first time you activate Onboard (and you should now on the touchscreen), it will prompt to enable accessibility.  Do so and log out/in.
 
