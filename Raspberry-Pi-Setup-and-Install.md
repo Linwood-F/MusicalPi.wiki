@@ -30,7 +30,7 @@ I chose Ubuntu Mate as the distribution; I liked the clean interface. I have no 
 
 - Now you should be able to select the wifi from the pull down menu on the top right, and connect. If entering a long password, you may not have time to do so with the touch keyboard, but you can edit the connection manually and enter the password there.
 
-- Once you get wifi connected it is likely easier to do the rest from a ssh terminal session.
+- Once you get wifi connected it is likely easier to do the rest from a ssh terminal session. SSH is not installed on desktop by default apparently, so open a terminal session and do **sudo apt-get install ssh** to get it available.
 
 - Reboot so you get a clean book with full disk
 
