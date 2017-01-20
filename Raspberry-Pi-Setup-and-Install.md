@@ -68,6 +68,8 @@ I chose Ubuntu Mate as the distribution; I liked the clean interface. I have no 
 
 - Install the software prerequisites:
 
+SOMETHING NEEDED HERE - IT DID NOT MAKE THE FIRST VERISON -- REDO NEEDED
+
 ##Configure Calibre share
 
 - If you have Caibre on a windows system, set up a share for it.  This example points to a drive, and then lets the path be defined in the program; you could put to the explicit folder with Calibre in this as well, just adjust the code as appropriate for the path name.  This is not a terribly secure way to put in the password, but you can use other techniques if needed: 
