@@ -40,7 +40,7 @@ During initial configuration, after connecting to the guest, choose defaults exc
  
         sudo mkdir -p /mnt/hostname/folder   
         sudo nano  /etc/fstab      # and add the line:   
-            //hostname.domain/t /mnt/hostname/folder cifs   username=yourwindowsname,password=yourwindowspassword,iocharset=utf8,sec=ntlm 0 0
+            //hostname.domain/folder /mnt/hostname/folder cifs   username=yourwindowsname,password=yourwindowspassword,iocharset=utf8,sec=ntlm 0 0
         mount -a   # check for errors   
 
 ##Configure XWindows 
