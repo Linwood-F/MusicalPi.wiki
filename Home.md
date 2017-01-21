@@ -1,6 +1,6 @@
 I do the development of the project on a HyperV Guest for performance reasons, and then copy it to the Pi and recompile there.  Instructions for both are here: 
 
-[Installation instructions for Development environment on Windows](https://github.com/Linwood-F/MusicalPi/wiki/Setup-of-Ubuntu-Development-Environment-on-HyperV-Guest)
+[Installation instructions for Development environment on Ubuntu on Hyper-V Guest](https://github.com/Linwood-F/MusicalPi/wiki/Setup-of-Ubuntu-Development-Environment-on-HyperV-Guest)
 
 [Setup Instructions for Raspberry Pi](https://github.com/Linwood-F/MusicalPi/wiki/Raspberry-Pi-Setup-and-Install)
 
