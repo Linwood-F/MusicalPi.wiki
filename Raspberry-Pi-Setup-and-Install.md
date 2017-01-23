@@ -75,9 +75,9 @@ I chose Ubuntu Mate as the distribution; I liked the clean interface. I have no 
 
 - If you have Caibre on a windows system, set up a share for it.  This example points to a drive, and then lets the path be defined in the program; you could put to the explicit folder with Calibre in this as well, just adjust the code as appropriate for the path name.  This is not a terribly secure way to put in the password, but you can use other techniques if needed: 
  
-        sudo mkdir -p /mnt/hostname/t   
+        sudo mkdir -p /mnt/hostname/folder   
         sudo nano  /etc/fstab      # and add the line:   
-            //hostname.domain/t /mnt/hostname/t cifs   username=yourwindowsname,password=yourwindowspassword,iocharset=utf8,sec=ntlm 0 0
+            //hostname.domain/folder /mnt/hostname/folder cifs   username=yourwindowsname,password=yourwindowspassword,iocharset=utf8,sec=ntlm 0 0
         mount -a   # check for errors   
 
 ##Pull down software and build
