@@ -68,7 +68,8 @@ I chose Ubuntu Mate as the distribution; I liked the clean interface. I have no 
 
 - Install the software prerequisites:
 
-SOMETHING NEEDED HERE - IT DID NOT MAKE THE FIRST VERISON -- REDO NEEDED
+        sudo apt-get git cifs-utils        # the latter needed of calibre is on a windows system (smb could be used) 
+        sudo apt-get install qtcreator qt5-default qt5-doc qt5-doc-html qtbase5-examples qtdeclarative5-dev libqt5sql5-sqlite libpoppler-qt5-dev
 
 ##Configure Calibre share
 
