@@ -94,13 +94,16 @@ If you are using a development system, you may want to copy software from there 
 I find the simplest is to place an entry for auto-start.  
 
     nano ~/.config/autostart/startMusicalPi.desktop    # create file and add lines as follows
-        [Desktop Entry]
-        Type=Application
-        Path=/home/useraccount/MusicalPi
-        Exec=/home/useraccount/MusicalPi/MusicalPi
-        X-MATE-Autostart-enabled=true
-        Name=MusicalPi
-        Comment=Sheet Music Reader
+    [Desktop Entry]
+    Type=Application
+    Path=/home/useraccount/MusicalPi
+    Exec=/home/useraccount/MusicalPi/MusicalPi
+    X-MATE-Autostart-enabled=true
+    Name=MusicalPi
+    Comment=Sheet Music Reader
+    Icon=/home/ferguson/MusicalPi/MusicalPi.gif
+    Categories=Utility
+
 
 This should automatically invoke the program on startup. I also found that despite having everything I could find set up, Onboard would not routinely start on startup, and needed to be manually invoked. This seemed to work around it:
  
