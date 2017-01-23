@@ -108,12 +108,12 @@ This should automatically invoke the program on startup. I also found that despi
         #!/usr/bin/env xdg-open
         [Desktop Entry]
         Type=Application
-        Path=/home/ferguson/MusicalPi
-        Exec=/home/ferguson/MusicalPi/MusicalPi
+        Path=/home/account/MusicalPi
+        Exec=/home/account/MusicalPi/MusicalPi
         X-MATE-Autostart-enabled=true
         Name=MusicalPi
         Comment=Sheet Music Reader
-        Icon=/home/ferguson/MusicalPi/MusicalPi.gif
+        Icon=/home/account/MusicalPi/MusicalPi.gif
         Categories=Utility
 
 Finally it is handy to have the application listed in the menus and on the desktop, that can be done as follows.  The same file can be used for all three purposes. This puts it into the Utilities (Accessories) menu, you can adjust as you prefer: 
