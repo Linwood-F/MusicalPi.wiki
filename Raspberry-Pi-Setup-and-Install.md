@@ -116,6 +116,7 @@ This should automatically invoke the program on startup. I also found that despi
 
 Finally it is handy to have the application listed in the menus and on the desktop, that can be done as follows.  The same file can be used for all three purposes. This puts it into the Utilities (Accessories) menu, you can adjust as you prefer: 
 
+    mkdir -p ~/.local/share/applications
     ln ~/.config/autostart/startMusicalPi.desktop  ~/.local/share/applications/MusicalPi.desktop
     ln ~/.config/autostart/startMusicalPi.desktop  ~/Desktop/MusicalPi.desktop
     chmod +x  ~/.config/autostart/startMusicalPi.desktop
