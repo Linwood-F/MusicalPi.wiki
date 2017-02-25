@@ -1,12 +1,12 @@
 *** Editing in progress to update it to Hyper-V technique - Do not use or use with that caveat *** 
 
-These are the steps I used for my Pi setup. It contained a Dell Touchscreen hooked up via HDMI and USB, but no other outside hardware other than power; the Bluetooth and Wifi are used for connectivity.
+These are the steps I used for my Pi setup. It contained a Dell Touchscreen hooked up via HDMI and USB, but no other outside hardware other than power; the Bluetooth and Wifi are used for connectivity.  The Piano I used has a midi player built in, and the program can (optionally) support one via ALSA and a USB Midi port.
 
 I chose Ubuntu Mate as the distribution; I liked the clean interface. I have no reason to think other distributions will not work, but have not tested any others.
 
 ##Configure microSD Card
 
-- Download Ubuntu Mate for Pi (as of this writing here), I used 16.04.01
+- Download Ubuntu Mate for Pi (as of this writing here), I used 16.04.02 ([general download page](https://ubuntu-mate.org/download/)
 
 - Export the download using 7Zip or other programs to the IMG file.
 
