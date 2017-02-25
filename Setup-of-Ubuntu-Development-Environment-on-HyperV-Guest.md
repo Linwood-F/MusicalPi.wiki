@@ -107,9 +107,18 @@ During initial configuration, after connecting to the guest, choose defaults exc
 
 Using git is optional, you could also just download a zip from there. There are a myriad of ways to set git up, what to preset, etc.  This is just a starting point.  The clone gives the URL to the project. 
 
-        git config --global user.email "your@email.domain"
-        git config --global user.name "your-github-usename"
+        cd ~
         git clone https://github.com/Linwood-F/MusicalPi.git
+
+- You will need MidiFile, which is a project at Github at craigsapp/midifile, but I made some slight changes, so unless it has been updated, use my fork and branch as follows.  The change is addition of two more logical functions for determining midi item types: 
+
+        cd ~
+        git clone https://github.com/Linwood-F/midifile.git
+        git checkout addKeyTimeSignatures
+        cd midifile
+        make
+
+- I leave the midifile in the build directory, not installed, but you could adjust (and associated musicalpi.pro file)
 
 - At this point you should be able to open the project MusicalPi.pro inside of MusicalPi from QTCreator.
 
@@ -129,8 +138,8 @@ Using git is optional, you could also just download a zip from there. There are 
 
 ###Try It
 
-- Now if you run the project you should see your library appear and be able to display musio	
+- Now if you run the project you should see your library appear and be able to display music.	
 
-- How you configure the X-11 server on your machine determines how this appears. The program triest to change to full screen mode, but in a debug environment probably cannot (and should not).  Your screen may appear too small and need to be made larger for display.	
+- How you configure the X-11 server on your machine determines how this appears. The program tries to change to full screen mode, but in a debug environment probably cannot (and should not).  Your screen may appear too small and need to be made larger for display.	
 
 - Review this (https://www.leferguson.com/musicalpi-piano-sheet-music-display-qt-version-runs/) for some running tips.
