@@ -1,5 +1,3 @@
-** Editing in progress - please do not use as-is ** 
-
 If you wish to modify the code (and you likely will), you can do so directly on the Pi, but it is fairly slow. I find it easier to keep a development Ubuntu configured on a full scale computer that runs fast, and then compile on the Pi only for versions that are fairly stable.  It is also possible to cross-compile on Windows (or other system) and deploy on the Pi, but I have not done that. 
 
 This is a script to configure a development environment as a Hyper-V Guest on Windows (windows 10 x 64 in my case), using Ubuntu Desktop. You could adjust to run in other VM's or physical hardware as needed; this is meant more as an example than a complete list.  This clones the repository, but you could download it as a zip if you do not want to use git software. You can also fork my distribution, then use your fork as a mechanism to transport changes to the Pi, which is quite convenient (and you could do pull requests here if you wish to contribute to my copy).
