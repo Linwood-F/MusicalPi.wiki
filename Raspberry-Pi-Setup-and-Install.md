@@ -1,3 +1,5 @@
+*** Editing in progress to update it to Hyper-V technique - Do not use or use with that caveat *** 
+
 These are the steps I used for my Pi setup. It contained a Dell Touchscreen hooked up via HDMI and USB, but no other outside hardware other than power; the Bluetooth and Wifi are used for connectivity.
 
 I chose Ubuntu Mate as the distribution; I liked the clean interface. I have no reason to think other distributions will not work, but have not tested any others.
