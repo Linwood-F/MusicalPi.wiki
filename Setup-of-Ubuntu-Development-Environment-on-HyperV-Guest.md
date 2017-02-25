@@ -69,6 +69,7 @@ During initial configuration, after connecting to the guest, choose defaults exc
 - Now build creator:
 
         cd ~
+        mkdir ~/qt-creator-build
         git clone --recursive https://code.qt.io/qt-creator/qt-creator.git
         cd ~/qt-creator-build
         qmake -r ../qt-creator/qtcreator.pro
