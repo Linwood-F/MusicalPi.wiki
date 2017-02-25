@@ -23,7 +23,7 @@ During initial configuration, after connecting to the guest, choose defaults exc
 
 - Use LVM (in case you want to increase disk size) 
 
-- Continue in uefi mode
+- Continue in uefi mode, with defaults and reasonable names, user ID's, etc.
 
 - Reboot (I had to power cycle the guest)
 
@@ -44,8 +44,47 @@ During initial configuration, after connecting to the guest, choose defaults exc
         sudo apt-get install build-essential perl python git  '^libxcb.*-dev' libx11-xcb-dev libglu1-mesa-dev libxrender-dev libxi-dev
         sudo apt-get install libatspi2.0-dev libdbus-1-dev
         sudo apt-get install libsqlite3-dev sqlite3 sqlite libsqlite0-dev  cifs-utils libegl1-mesa-dev
+        sudo apt-get install libfontconfig1-dev
+        sudo apt-get install cmake libjpeg-turbo8-dev libtiff5-dev 
 
-- Now create a build directory for QTCreator and QT itself, and pull those down and build.  First qt itself
+- Now create a build directory for QTCreator and QT itself, and pull those down and build.  They are built in "shadow" directories based on QT's recommendations.  First qt itself:
+
+        mkdir ~/qt-build
+        git clone --recursive https://code.qt.io/qt-creator/qt-creator.git
+        cd qt5
+        git checkout 5.8       ## only if you wish a specific version 
+        ./init-repository --module-subset=default,-qtwebkit,-qtwebkit-examples   
+        cd ~/qt-build
+
+- Continue with the configure, but note the documentation recommends using -no-gtkstyle, but I could not get that to work (it says there is no such parameter).    I tried a number of things for configure, some aimed at getting webkit to build (but not needed for this project). These should work, but by no means is it necessarily the best. Note this sets up for an install to the default (distro) location, NOT the usual /usr/local location for home-built code.
+
+        ~/qt5/configure -v -release -opensource -confirm-license -shared  -qt-zlib -qt-libpng -qt-libjpeg  -icu -openssl -qt-xcb -opengl -gui -widgets -skip webkit -nomake examples -nomake tests   -prefix /usr - fontconfig -reduce-relocations=no
+
+        make -j4    # number of cores after the j
+
+- All the rest assumes things go in the normal place; you could work from your shadow directory, but this installs:
+
+        sudo make install 
+
+- Now build creator:
+
+        cd ~
+        git clone --recursive https://code.qt.io/qt-creator/qt-creator.git
+        cd ~/qt-creator-build
+        qmake -r ../qt-creator/qtcreator.pro
+
+        make -j3
+        sudo make install 
+
+- One reason I built poppler from source was to avoid the dependencies where it will pull down QT software on install, but another was to get the latest version.  Build it now: 
+
+        cd ~
+        git clone https://anongit.freedesktop.org/git/poppler/poppler.git
+        cd poppler
+        cmake -G 'Unix Makefiles' -DCMAKE_INSTALL_PREFIX:path=/usr
+        make -j4
+        sudo make install 
+
 ##Configure Calibre share
 
 - If you have Caibre on a windows system, set up a share for it.  This example points to a drive, and then lets the path be defined in the program; you could put to the explicit folder with Calibre in this as well, just adjust the code as appropriate for the path name.  This is not a terribly secure way to put in the password, but you can use other techniques if needed: 
