@@ -138,6 +138,41 @@ Using git is optional, you could also just download a zip from there. There are 
 
 - Now if you run the project you should see your library appear and be able to display music.	
 
-- How you configure the X-11 server on your machine determines how this appears. The program tries to change to full screen mode, but in a debug environment probably cannot (and should not).  Your screen may appear too small and need to be made larger for display.	
+- Note that most settings are not in piconstants.h but in the settings file, which has defaults contained in the oursettings.cpp file.  However, rather than changing them there, just run the program (let it fail on the library -- hopefully it will at least run), and go into settings and correct paths, midi ports, etc.  Midi port only matters if you have an external midi keyboard.
+
+- How you configure the X-11 server on your machine determines how this appears. The program tries to change to full screen mode, but in a debug environment probably cannot (and should not).  Your screen may appear too small and need to be made larger for display.  Conversely, mine sometimes comes up off screen and you have to use a trick to get it back (click Xming, right click on the icon for the new window you cannot see, click "move", touch the right or left arrow key (before moving the mouse), then move the mouse and it drags the window back on). 
 
 - Review this (https://www.leferguson.com/musicalpi-piano-sheet-music-display-qt-version-runs/) for some running tips.
+
+###Using Midi over network 
+
+The Hyper-V obviously will not have a USB port for connection to a midi device.  If you have the Pi on a piano with a midi device, you can of course just play there, not in the Hyper-V environment.  There is another option however - qmidinet. 
+
+- Install it on both HyperV and the Pi via:
+
+        sudo apt-get install qmidinet   
+
+- On Hyper-V, set up the master as follows in a terminal window that you leave up while debugging: 
+
+        qmidinet --alsa-midi=1 --jack-midi=0 --no-gui
+
+- Normally this will create a network port of 128, go into the Musical Pi settings on HyperV and use that.
+
+- On the Pi itself, after installing qmidinet, do this: 
+
+
+        qmidinet --alsa-midi=1 --jack-midi=0 --nogui
+        aconnect -l   
+
+- This should show you available ports.  Find your midi device (mine is 20), and the qmidiport (usually 128), and:
+
+        aconnect 128:0 20:0
+
+- The above connects the network port to the physical port.  Note that most of the documentation discusses using jack with qmidinet, but jack (jackd, jackd2) is not needed in this situation. 
+
+The above works for me, but is a bit flakey.  periodically, if left overnight, it just stops working and you have to start over.  There are a couple of useful tools for debugging it.  Already mentioned is **aconnect -l** which should show ports. Also try pmidi on the pi (**sudo apt-get install pmidi**), in a couple ways: 
+
+        pmidi -l  # show ports available
+        pmidi -p20 somemidifile.mid 
+
+The former will list available ports, to ensure you have a physical port visible, and to see if you can play to it. Once you have that working, do the qmidinet and the pmidi from the HyperV. If all that works, MusicalPi should work as well. If it doesn't, work on the configuration.  Note that aplay and similar ALSA utilities will NOT work on the HyperV system because there's no usable sound card, that's why aconnect is only mentioned for the Pi.
