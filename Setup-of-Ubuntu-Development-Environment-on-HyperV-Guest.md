@@ -50,7 +50,7 @@ During initial configuration, after connecting to the guest, choose defaults exc
 - Now create a build directory for QTCreator and QT itself, and pull those down and build.  They are built in "shadow" directories based on QT's recommendations.  First qt itself:
 
         mkdir ~/qt-build
-        git clone --recursive https://code.qt.io/qt-creator/qt-creator.git
+        git clone git://code.qt.io/qt/qt5.git
         cd qt5
         git checkout 5.8       ## only if you wish a specific version 
         ./init-repository --module-subset=default,-qtwebkit,-qtwebkit-examples   
