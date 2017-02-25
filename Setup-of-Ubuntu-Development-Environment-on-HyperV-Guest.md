@@ -1,6 +1,10 @@
+** Editing in progress - please do not use as-is ** 
+
 If you wish to modify the code (and you likely will), you can do so directly on the Pi, but it is fairly slow. I find it easier to keep a development Ubuntu configured on a full scale computer that runs fast, and then compile on the Pi only for versions that are fairly stable.  It is also possible to cross-compile on Windows (or other system) and deploy on the Pi, but I have not done that. 
 
-This is a script to configure a development environment as a Hyper-V Guest on Windows (windows 10 x 64 in my case), using Ubuntu Desktop 16.04.01. You could adjust to run in other VM's or physical hardware as needed; this is meant more as an example than a complete list.  This clones the repository, but you could download it as a zip if you do not want ot use git software.
+This is a script to configure a development environment as a Hyper-V Guest on Windows (windows 10 x 64 in my case), using Ubuntu Desktop. You could adjust to run in other VM's or physical hardware as needed; this is meant more as an example than a complete list.  This clones the repository, but you could download it as a zip if you do not want to use git software. You can also fork my distribution, then use your fork as a mechanism to transport changes to the Pi, which is quite convenient (and you could do pull requests here if you wish to contribute to my copy).
+
+This set of instructions builds poppler and qt5 and qtcreator from source, so it is the most current. I do not think that is necessary, as I believe the code uses nothing that is not in QT5.5.1 which is what was present in the distro versions last time I looked.  Some details [here](https://wiki.qt.io/Building_Qt_5_from_Git) and [here](https://wiki.qt.io/Building_Qt_Creator_from_Git).
 
 ##Create Hyper-V Guest
 
@@ -8,7 +12,7 @@ During HyperV Creation choose:
 
 - Generation 2
 - Not Dynamic memory (sometimes corrupts processes), I used 8G which is generous
-- Used Ubuntu 16.04.01 desktop image
+- Used Ubuntu 16.04.02 desktop image
 - Set secure boot off, two processors (or more or less as you like) 
 
 ##Initial configure
@@ -31,9 +35,17 @@ During initial configuration, after connecting to the guest, choose defaults exc
 - You can now SSH to it for further configuration which makes cut/paste and other features more usable.  Note that your SSH profile should include X11 forwarding. Do so, and:
 
         sudo apt-get dist-upgrade  
-        sudo apt-get install git cifs-utils    # the latter needed of caliber is on a windows system (smb could be used)   
-        sudo apt-get install qtcreator qt5-default qt5-doc qt5-doc-html qtbase5-examples qtdeclarative5-dev libqt5sql5-sqlite libpoppler-qt5-dev  
+        sudo apt-get install git cifs-utils    # the latter needed of calibre is on a windows system (smb could be used also)   
+        sudo apt-get install libasound2-dev  # needed for midi player ASLA sequencer 
 
+- Now edit the file **/etc/apt/sources.list** and change all the lines containing **# deb-sec** to remove the comment character, so they are active (this is needed to download some of the items below).  Then proceed with more installs
+
+        sudo apt-get install libfontconfig1-dev libfreetype6-dev libx11-dev libxext-dev libxfixes-dev libxi-dev libxrender-dev libxcb1-dev libx11-xcb-dev libxcb-glx0-dev 
+        sudo apt-get install build-essential perl python git  '^libxcb.*-dev' libx11-xcb-dev libglu1-mesa-dev libxrender-dev libxi-dev
+        sudo apt-get install libatspi2.0-dev libdbus-1-dev
+        sudo apt-get install libsqlite3-dev sqlite3 sqlite libsqlite0-dev  cifs-utils libegl1-mesa-dev
+
+- Now create a build directory for QTCreator and QT itself, and pull those down and build.  First qt itself
 ##Configure Calibre share
 
 - If you have Caibre on a windows system, set up a share for it.  This example points to a drive, and then lets the path be defined in the program; you could put to the explicit folder with Calibre in this as well, just adjust the code as appropriate for the path name.  This is not a terribly secure way to put in the password, but you can use other techniques if needed: 
