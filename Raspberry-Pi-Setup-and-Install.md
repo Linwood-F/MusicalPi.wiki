@@ -12,9 +12,9 @@ I chose Ubuntu Mate as the distribution; I liked the clean interface. I have no 
 
 - Copy the IMG file to the microSD; on Windows I used Win32 Disk Imager, this should produce a bootable disk on the Pi. There is lots of information on other alternatives on the Raspberry Pi site.
 
-- You may want a keyboard and mouse plugged in; I used just the touchscreen for this config, and it did not align properly out of the box due to a setting in the Mate distribution. To correct this, before you move on to the Pi itself, re-mount (if needed) the microSD.
+- You may want a keyboard and mouse plugged in to make the following faster (especially cut and paste stuff). 
 
-- Edit the config.text (in the root folder, or /boot if you already moved to the Pi and are trying to fix it later) and set disable_overscan to make the monitor fit properly (at least for mine), and also set hdmi_blanking=1 (it probably needs to be added) so it will support auto-powerdown mode on the monitor.
+- For a touchscreen, it probably will not align properly out of the box due to a setting in the Mate distribution. To correct this, before you move on to the Pi itself, re-mount (if needed) the microSD on Windows. Edit the config.text (in the root folder, or /boot if you already moved to the Pi and are trying to fix it later) and set **disable_overscan=1** (probably just uncomment) to make the monitor fit properly (at least for mine), and also set **hdmi_blanking=1** (it probably needs to be added) so it will support auto-powerdown mode on the monitor. Touch screen support on the pi's remains pretty screen specific, so you may need to experiment.
 
 - Put the card in the pi and boot.
 
@@ -24,19 +24,19 @@ I chose Ubuntu Mate as the distribution; I liked the clean interface. I have no 
 
 - Set the computer name and ID, and set auto-login (so when the piano powers up it is available; if you prefer to have to log in that is fine also). 
 
-- After it boots the first time, due to a bug in the distribution, wifi is not available; reboot a second time.
+- After it boots the first time, due to a bug in the distribution, wifi is not available; try rebooting a second time, or initially use a physical connection.
 
-- Now you may need the keyboard; run this by using the universal access option from the left pulldown.
+- If you may need the on-screen keyboard; run this by using the universal access option from the left pulldown (we will make it automatic later).
 
 - Run the Raspberry Pi information option from the Welcome screen, and look a page or so down and run the option to expand the disk space.
 
-- Now you should be able to select the wifi from the pull down menu on the top right, and connect. If entering a long password, you may not have time to do so with the touch keyboard, but you can edit the connection manually and enter the password there.
+- Now you should be able to select the wifi from the pull down menu on the top right, and connect. If entering a long password, you may not have time to do so with the touch keyboard, but you can edit the connection manually and enter the password there.  Or you can defer this (we'll fix it later) if using a physical cable.
 
-- Once you get wifi connected it is likely easier to do the rest from a ssh terminal session. SSH may not be installed on desktop by default, if not, open a terminal session and do **sudo apt-get install ssh** to get it available (I think it will come with the Mate Pi version, it is not on the default ubuntu for intel, but different versions may vary).
+- Once you get connected it is likely easier to do the rest from a ssh terminal session. SSH may not be installed on desktop by default, if not, open a terminal session and do **sudo apt-get install ssh** to get it available (I think it will come with the Mate Pi version, it is not on the default ubuntu for intel, but different versions may vary).
 
-- Reboot so you get a clean book with full disk
+- Reboot so you get a clean boot with all the disk available.
 
-- Once back up, start a terminal session and enter ifconfig and get the IP (or get it from your DHCP server) 
+- Once back up, connect via SSH from a real terminal so you can do cut and pastes; if the name does not work for DNS, start a terminal session from the connected screen and enter **ifconfig** and get the IP (or get it from your DHCP server).
 
 ##Config Best Done from a Real Keyboard/Mouse (e.g. ssh session)
 
@@ -68,10 +68,16 @@ I chose Ubuntu Mate as the distribution; I liked the clean interface. I have no 
 
 - To run the keyboard in auto-show mode you need accessibility enabled.  The above tries (and a few other things I attempted) would not work, so the very first time you activate Onboard (and you should now on the touchscreen), it will prompt to enable accessibility.  Do so and log out/in.
 
-- Install the software prerequisites:
+- Let's start installing prerequisites.
 
-        sudo apt-get git cifs-utils        # the latter needed of calibre is on a windows system (smb could be used) 
-        sudo apt-get install qtcreator qt5-default qt5-doc qt5-doc-html qtbase5-examples qtdeclarative5-dev libqt5sql5-sqlite libpoppler-qt5-dev
+        sudo apt-get install git cifs-utils    # the latter needed of calibre is on a windows system (smb could be used also)   
+        sudo apt-get install libasound2-dev  # needed for midi player ASLA sequencer 
+        sudo apt-get install libfontconfig1-dev libfreetype6-dev libx11-dev libxext-dev libxfixes-dev libxi-dev libxrender-dev libxcb1-dev libx11-xcb-dev libxcb-glx0-dev 
+        sudo apt-get install build-essential perl python git  '^libxcb.*-dev' libx11-xcb-dev libglu1-mesa-dev libxrender-dev libxi-dev
+        sudo apt-get install libatspi2.0-dev libdbus-1-dev
+        sudo apt-get install libsqlite3-dev sqlite3 sqlite libsqlite0-dev  cifs-utils libegl1-mesa-dev
+        sudo apt-get install libfontconfig1-dev
+        sudo apt-get install cmake libjpeg-turbo8-dev libtiff5-dev 
 
 ##Configure Calibre share
 
@@ -83,6 +89,22 @@ I chose Ubuntu Mate as the distribution; I liked the clean interface. I have no 
         mount -a   # check for errors   
 
 ##Pull down software and build
+
+For this iteration I am building QT (but not QTCreator), Poppler, and obviously my software from sources. This gets us the latest QT version, though as far as I know the distro version will work (I did it this way to get another piece of software to work, then decided not to use it, but decided I liked running on later versions just in case and did not go back). It uses ALSA from the distro version (already installed above).  If you are not working on a "real" system for development, you may want to build QTCreator (the steps in my Hyper-V version should work here, though I did not try). 
+
+Note that compiling QT especially is very intensive, and the Pi 3B cannot handle it due to memory out of the box. To correct that, below I install a swap area for portions of the build that needed more memory.  This is temporary and goes away; the normal runtime does not need it.
+
+- Set up swap file for subsequent builds (be sure again, that you expanded the disk size as above).  In the following be sure to adjust for differences in device name if they appear.  Note this creates a permanent swap file, but it is not permanently in use, so if you reboot only the last item need be done again.
+
+        sudo fdisk -l    # find device name, e.g. /dev/sda1
+        sudo  mkdir /mnt/sda1
+        sudo mount /dev/sda1 /mnt/sda1
+        sudo dd if=/dev/zero of=/mnt/sda1/swap.file bs=1M count=2048
+        sudo mkswap /mnt/sda1/swap.file
+        sudo chmod 600 /mnt/sda1/swap.file
+        sudo swapon /mnt/sda1/swap.file
+
+- 
 
 If you are using a development system, you may want to copy software from there to this system.  If not, you can just clone the git repository to this system and build directly.  The latter can be done like this:
 
