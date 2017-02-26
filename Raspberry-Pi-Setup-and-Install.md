@@ -90,13 +90,13 @@ Note that compiling QT especially is very intensive, and the Pi 3B cannot handle
 
 - Set up swap file for subsequent builds (be sure again, that you expanded the disk size as above).  In the following be sure to adjust for differences in device name if they appear.  Note this creates a permanent swap file, but it is not permanently in use, so if you reboot only the last item need be done again.
 
-        sudo fdisk -l    # find device name, e.g. /dev/sda1
-        sudo  mkdir /mnt/sda1
-        sudo mount /dev/sda1 /mnt/sda1
-        sudo dd if=/dev/zero of=/mnt/sda1/swap.file bs=1M count=2048
-        sudo mkswap /mnt/sda1/swap.file
-        sudo chmod 600 /mnt/sda1/swap.file
-        sudo swapon /mnt/sda1/swap.file
+        sudo fdisk -l    # find device name, e.g. /dev/mmcblk0p2
+        sudo  mkdir /mnt/mmcblk0p2
+        sudo mount /dev/mmcblk0p2/mnt/mmcblk0p2
+        sudo dd if=/dev/zero of=/mnt/mmcblk0p2/swap.file bs=1M count=2048
+        sudo mkswap /mnt/mmcblk0p2/swap.file
+        sudo chmod 600 /mnt/mmcblk0p2/swap.file
+        sudo swapon /mnt/mmcblk0p2/swap.file
 
 - Now create a build directory for QTCreator and QT itself, and pull those down and build.  They are built in "shadow" directories based on QT's recommendations.  First qt itself:
 
