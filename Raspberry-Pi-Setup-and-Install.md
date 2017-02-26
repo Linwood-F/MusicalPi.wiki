@@ -72,24 +72,6 @@ I chose Ubuntu Mate as the distribution; I liked the clean interface. I have no 
 
         sudo apt-get install git cifs-utils libasound2-dev libfontconfig1-dev libfreetype6-dev libx11-dev libxext-dev libxfixes-dev libxi-dev libxrender-dev libxcb1-dev libx11-xcb-dev libxcb-glx0-dev build-essential perl python git  '^libxcb.*-dev' libx11-xcb-dev libglu1-mesa-dev libxrender-dev libxi-dev libatspi2.0-dev libdbus-1-dev libsqlite3-dev sqlite3 sqlite libsqlite0-dev  cifs-utils libegl1-mesa-dev libfontconfig1-dev cmake libjpeg-turbo8-dev libtiff5-dev 
 
-- Now create a build directory for QTCreator and QT itself, and pull those down and build.  They are built in "shadow" directories based on QT's recommendations.  First qt itself:
-
-        mkdir ~/qt-build
-        git clone git://code.qt.io/qt/qt5.git
-        cd qt5
-        git checkout 5.8       ## only if you wish a specific version 
-        ./init-repository --module-subset=default,-qtwebkit,-qtwebkit-examples   
-        cd ~/qt-build
-
-- Continue with the configure, but note the documentation recommends using -no-gtkstyle, but I could not get that to work (it says there is no such parameter).    I tried a number of things for configure, some aimed at getting webkit to build (but not needed for this project). These should work, but by no means is it necessarily the best. Note this sets up for an install to the default (distro) location, NOT the usual /usr/local location for home-built code.
-
-        ~/qt5/configure -v -release -opensource -confirm-license -shared  -qt-zlib -qt-libpng -qt-libjpeg  -icu -openssl -qt-xcb -opengl -gui -widgets -skip webkit -nomake examples -nomake tests   -prefix /usr - fontconfig -reduce-relocations=no
-
-        make -j4    # number of cores after the j
-
-- All the rest assumes things go in the normal place; you could work from your shadow directory, but this installs:
-
-        sudo make install 
 
 ##Configure Calibre share
 
@@ -116,7 +98,24 @@ Note that compiling QT especially is very intensive, and the Pi 3B cannot handle
         sudo chmod 600 /mnt/sda1/swap.file
         sudo swapon /mnt/sda1/swap.file
 
-- 
+- Now create a build directory for QTCreator and QT itself, and pull those down and build.  They are built in "shadow" directories based on QT's recommendations.  First qt itself:
+
+        mkdir ~/qt-build
+        git clone git://code.qt.io/qt/qt5.git
+        cd qt5
+        git checkout 5.8       ## only if you wish a specific version 
+        ./init-repository --module-subset=default,-qtwebkit,-qtwebkit-examples   
+        cd ~/qt-build
+
+- Continue with the configure, but note the documentation recommends using -no-gtkstyle, but I could not get that to work (it says there is no such parameter).    I tried a number of things for configure, some aimed at getting webkit to build (but not needed for this project). These should work, but by no means is it necessarily the best. Note this sets up for an install to the default (distro) location, NOT the usual /usr/local location for home-built code.
+
+        ~/qt5/configure -v -release -opensource -confirm-license -shared  -qt-zlib -qt-libpng -qt-libjpeg  -icu -openssl -qt-xcb -opengl -gui -widgets -skip webkit -nomake examples -nomake tests   -prefix /usr - fontconfig -reduce-relocations=no
+
+        make -j4    # number of cores after the j
+
+- All the rest assumes things go in the normal place; you could work from your shadow directory, but this installs:
+
+        sudo make install 
 
 If you are using a development system, you may want to copy software from there to this system.  If not, you can just clone the git repository to this system and build directly.  The latter can be done like this:
 
