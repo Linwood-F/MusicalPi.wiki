@@ -109,20 +109,50 @@ Note that compiling QT especially is very intensive, and the Pi 3B cannot handle
 
 - Continue with the configure, but note the documentation recommends using -no-gtkstyle, but I could not get that to work (it says there is no such parameter).    I tried a number of things for configure, some aimed at getting webkit to build (but not needed for this project). These should work, but by no means is it necessarily the best. Note this sets up for an install to the default (distro) location, NOT the usual /usr/local location for home-built code.
 
-        ~/qt5/configure -v -release -opensource -confirm-license -shared  -qt-zlib -qt-libpng -qt-libjpeg  -icu -openssl -qt-xcb -opengl -gui -widgets -skip webkit -nomake examples -nomake tests   -prefix /usr - fontconfig -reduce-relocations=no
+         ~/qt5/configure -confirm-license  -opensource -prefix /usr  -qt-pcre
 
         make -j4    # number of cores after the j
 
 - All the rest assumes things go in the normal place; you could work from your shadow directory, but this installs:
 
-        sudo make install 
+        sudo make install -j4
 
-If you are using a development system, you may want to copy software from there to this system.  If not, you can just clone the git repository to this system and build directly.  The latter can be done like this:
+- If you are using a development system, you may want to copy software from there to this system.  If not, you can just clone the git repository to this system and build directly.  Or if you fork my release, you can clone that.  The latter can be done like this:
 
         git clone https://github.com/Linwood-F/MusicalPi.git
         cd MusicalPi
         qmake
         make
+
+- You will need MidiFile, which is a project at Github at craigsapp/midifile, but I made some slight changes, so unless it has been updated, use my fork and branch as follows. The change is addition of two more logical functions for determining midi item types:
+
+        cd ~
+        git clone https://github.com/Linwood-F/midifile.git
+        git checkout addKeyTimeSignatures
+        cd midifile
+        make
+
+- - At this point you should be able to open the project MusicalPi.pro inside of MusicalPi from QTCreator.
+
+- You should be able to accept the default configuration
+
+- Try doing a build all, it should build (+/- some unused parameter warnings) 
+
+- Review the header file piconstants.h, this contains configuration specific information. In particular you must adjust the MUSICALPI_CALIBRE_PATH constant, maybe others.
+
+###In your Calibre library:
+
+- Put in PDF's that are music
+
+- When scanning PDF's, crop TIGHT around the music to provide the largest image on screen
+
+- Tag each PDF that is musing with the tag "Music" (you can change this if desired in the constants)
+
+###Try It
+
+- Now if you run the project you should see your library appear and be able to display music.	
+
+- Note that most settings are not in piconstants.h but in the settings file, which has defaults contained in the oursettings.cpp file.  However, rather than changing them there, just run the program (let it fail on the library -- hopefully it will at least run), and go into settings and correct paths, midi ports, etc.  Midi port only matters if you have an external midi keyboard.
 
 ##Setup to start automatically
 
@@ -163,4 +193,4 @@ Finally it is handy to have the application listed in the menus and on the deskt
 
 Hopefully it will start and run, and see the library.
 
-Note that the above also should set up QTCreator so you could in theory edit on the pi, or you can set up a development environment on a more capable system.
+Review this (https://www.leferguson.com/musicalpi-piano-sheet-music-display-qt-version-runs/) for some running tips.
