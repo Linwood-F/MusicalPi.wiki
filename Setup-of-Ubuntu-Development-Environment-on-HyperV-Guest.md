@@ -56,7 +56,7 @@ During initial configuration, after connecting to the guest, choose defaults exc
 
 - Continue with the configure, but note the documentation recommends using -no-gtkstyle, but I could not get that to work (it says there is no such parameter).    I tried a number of things for configure, some aimed at getting webkit to build (but not needed for this project). These should work, but by no means is it necessarily the best. Note this sets up for an install to the default (distro) location, NOT the usual /usr/local location for home-built code.
 
-        ~/qt5/configure -v -release -opensource -confirm-license -shared  -qt-zlib -qt-libpng -qt-libjpeg  -icu -openssl -qt-xcb -opengl -gui -widgets -skip webkit -nomake examples -nomake tests   -prefix /usr - fontconfig -reduce-relocations=no
+         ~/qt5/configure -confirm-license  -opensource -prefix /usr  -qt-pcre
 
         make -j4    # number of cores after the j
 
