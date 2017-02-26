@@ -132,6 +132,15 @@ Note that compiling QT especially is very intensive, and the Pi 3B cannot handle
         cd midifile
         make
 
+- One reason I built poppler from source was to avoid the dependencies where it will pull down QT software on install, but another was to get the latest version. Build it now:
+
+        cd ~
+        git clone https://anongit.freedesktop.org/git/poppler/poppler.git
+        cd poppler
+        cmake -G 'Unix Makefiles' -DCMAKE_INSTALL_PREFIX:path=/usr
+        make -j4
+        sudo make install 
+
 - - At this point you should be able to open the project MusicalPi.pro inside of MusicalPi from QTCreator.
 
 - You should be able to accept the default configuration
