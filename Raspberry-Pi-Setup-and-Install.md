@@ -80,7 +80,7 @@ I chose Ubuntu Mate as the distribution; I liked the clean interface. I have no 
         sudo mkdir -p /mnt/hostname/folder   
         sudo nano  /etc/fstab      # and add the line:   
             //hostname.domain/folder /mnt/hostname/folder cifs   username=yourwindowsname,password=yourwindowspassword,iocharset=utf8,sec=ntlm 0 0
-        mount -a   # check for errors   
+        sudo mount -a   # check for errors   
 
 ##Pull down software and build
 
