@@ -1,5 +1,3 @@
-*** Editing in progress to update it to Hyper-V technique - Do not use or use with that caveat *** 
-
 These are the steps I used for my Pi setup. It contained a Dell Touchscreen hooked up via HDMI and USB, but no other outside hardware other than power; the Bluetooth and Wifi are used for connectivity.  The Piano I used has a midi player built in, and the program can (optionally) support one via ALSA and a USB Midi port.
 
 I chose Ubuntu Mate as the distribution; I liked the clean interface. I have no reason to think other distributions will not work, but have not tested any others.
@@ -196,5 +194,7 @@ Finally it is handy to have the application listed in the menus and on the deskt
 ##Reboot and try it
 
 Hopefully it will start and run, and see the library.
+
+I had a lot of trouble with OnBoard. When I build a new copy of the OS, I seem to always have to go in by hand and enable the auto-show feature, then enable accessibility.  The command lines above do not seem to work completely.  Your mileage may vary.
 
 Review this (https://www.leferguson.com/musicalpi-piano-sheet-music-display-qt-version-runs/) for some running tips.
