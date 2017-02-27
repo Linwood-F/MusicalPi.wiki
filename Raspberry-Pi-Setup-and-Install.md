@@ -123,8 +123,8 @@ Note that compiling QT especially is very intensive, and the Pi 3B cannot handle
 
         cd ~
         git clone https://github.com/Linwood-F/midifile.git
-        git checkout addKeyTimeSignatures
         cd midifile
+        git checkout addKeyTimeSignatures
         make -j4 
 
 - One reason I built poppler from source was to avoid the dependencies where it will pull down QT software on install, but another was to get the latest version. Build it now:
