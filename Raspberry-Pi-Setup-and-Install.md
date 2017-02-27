@@ -36,7 +36,9 @@ I chose Ubuntu Mate as the distribution; I liked the clean interface. I have no 
 
 - Reboot so you get a clean boot with all the disk available.
 
-- Once back up, connect via SSH from a real terminal so you can do cut and pastes; if the name does not work for DNS, start a terminal session from the connected screen and enter **ifconfig** and get the IP (or get it from your DHCP server).
+- Once back up, connect via SSH from a real terminal so you can do cut and pastes; if the name does not work for DNS, start a terminal session from the connected screen and enter **ifconfig** and get the IP (or get it from your DHCP server).  You may (probably will) need to also issue the command following command (sometimes it appears it is disabled by default):
+
+        systemctl enable ssh 
 
 ##Config Best Done from a Real Keyboard/Mouse (e.g. ssh session)
 
