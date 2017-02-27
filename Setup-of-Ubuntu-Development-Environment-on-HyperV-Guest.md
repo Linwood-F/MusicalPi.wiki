@@ -112,8 +112,8 @@ Using git is optional, you could also just download a zip from there. There are 
 
         cd ~
         git clone https://github.com/Linwood-F/midifile.git
-        git checkout addKeyTimeSignatures
         cd midifile
+        git checkout addKeyTimeSignatures
         make
 
 - I leave the midifile in the build directory, not installed, but you could adjust (and associated musicalpi.pro file)
