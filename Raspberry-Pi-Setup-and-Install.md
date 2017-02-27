@@ -12,6 +12,8 @@ I chose Ubuntu Mate as the distribution; I liked the clean interface. I have no 
 
 - Copy the IMG file to the microSD; on Windows I used Win32 Disk Imager, this should produce a bootable disk on the Pi. There is lots of information on other alternatives on the Raspberry Pi site.
 
+- **This requires a 32 Gig SD microSD card.**  It will probably fit on a 16GB if you purge the source directory of QT after you build and install it, though.  And it's pretty close to hitting the 16GB size during that build, but seemed OK. A 32Gig gives you plenty of room.
+
 - You may want a keyboard and mouse plugged in to make the following faster (especially cut and paste stuff). 
 
 - For a touchscreen, it probably will not align properly out of the box due to a setting in the Mate distribution. To correct this, before you move on to the Pi itself, re-mount (if needed) the microSD on Windows. Edit the config.text (in the root folder, or /boot if you already moved to the Pi and are trying to fix it later) and set **disable_overscan=1** (probably just uncomment) to make the monitor fit properly (at least for mine), and also set **hdmi_blanking=1** (it probably needs to be added) so it will support auto-powerdown mode on the monitor. Touch screen support on the pi's remains pretty screen specific, so you may need to experiment.
@@ -107,7 +109,7 @@ Note that compiling QT especially is very intensive, and the Pi 3B cannot handle
         ./init-repository --module-subset=default,-qtwebkit,-qtwebkit-examples   
         cd ~/qt-build
 
-- Continue with the configure, but note the documentation recommends using -no-gtkstyle, but I could not get that to work (it says there is no such parameter).    I tried a number of things for configure, some aimed at getting webkit to build (but not needed for this project). These should work, but by no means is it necessarily the best. Note this sets up for an install to the default (distro) location, NOT the usual /usr/local location for home-built code.
+- Continue with the configure, but note the documentation recommends using -no-gtkstyle, but I could not get that to work (it says there is no such parameter).    I tried a number of things for configure, some aimed at getting webkit to build (but not needed for this project). These should work, but by no means is it necessarily the best. Note this sets up for an install to the default (distro) location, NOT the usual /usr/local location for home-built code. Note also that the make will take many hours (about 8 when I last did it, but depends a lot on your setup). 
 
          ~/qt5/configure -confirm-license  -opensource -prefix /usr  -qt-pcre
 
