@@ -142,7 +142,7 @@ Note that compiling QT especially is very intensive, and the Pi 3B cannot handle
         git clone https://github.com/Linwood-F/MusicalPi.git
         cd MusicalPi
         qmake
-        make
+        make -j4
 
 - At this point you should be able to open the project MusicalPi.pro inside of MusicalPi from QTCreator.
 
