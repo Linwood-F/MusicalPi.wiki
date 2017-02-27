@@ -119,13 +119,6 @@ Note that compiling QT especially is very intensive, and the Pi 3B cannot handle
 
         sudo make install -j4
 
-- If you are using a development system, you may want to copy software from there to this system.  If not, you can just clone the git repository to this system and build directly.  Or if you fork my release, you can clone that.  The latter can be done like this:
-
-        git clone https://github.com/Linwood-F/MusicalPi.git
-        cd MusicalPi
-        qmake
-        make
-
 - You will need MidiFile, which is a project at Github at craigsapp/midifile, but I made some slight changes, so unless it has been updated, use my fork and branch as follows. The change is addition of two more logical functions for determining midi item types:
 
         cd ~
@@ -143,7 +136,14 @@ Note that compiling QT especially is very intensive, and the Pi 3B cannot handle
         make -j4
         sudo make install 
 
-- - At this point you should be able to open the project MusicalPi.pro inside of MusicalPi from QTCreator.
+- If you are using a development system, you may want to copy software from there to this system.  If not, you can just clone the git repository to this system and build directly.  Or if you fork my release, you can clone that.  The latter can be done like this:
+
+        git clone https://github.com/Linwood-F/MusicalPi.git
+        cd MusicalPi
+        qmake
+        make
+
+- At this point you should be able to open the project MusicalPi.pro inside of MusicalPi from QTCreator.
 
 - You should be able to accept the default configuration
 
