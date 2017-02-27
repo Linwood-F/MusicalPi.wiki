@@ -144,14 +144,6 @@ Note that compiling QT especially is very intensive, and the Pi 3B cannot handle
         qmake
         make -j4
 
-- At this point you should be able to open the project MusicalPi.pro inside of MusicalPi from QTCreator.
-
-- You should be able to accept the default configuration
-
-- Try doing a build all, it should build (+/- some unused parameter warnings) 
-
-- Review the header file piconstants.h, this contains configuration specific information. In particular you must adjust the MUSICALPI_CALIBRE_PATH constant, maybe others.
-
 ###In your Calibre library:
 
 - Put in PDF's that are music
