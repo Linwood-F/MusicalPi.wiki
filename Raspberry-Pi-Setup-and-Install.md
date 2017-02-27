@@ -177,7 +177,7 @@ I find the simplest is to place an entry for auto-start.
     X-MATE-Autostart-enabled=true
     Name=MusicalPi
     Comment=Sheet Music Reader
-    Icon=/home/ferguson/MusicalPi/MusicalPi.gif
+    Icon=/home/useraccount/MusicalPi/MusicalPi.gif
     Categories=Utility
 
 
