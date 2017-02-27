@@ -138,6 +138,7 @@ Note that compiling QT especially is very intensive, and the Pi 3B cannot handle
 
 - If you are using a development system, you may want to copy software from there to this system.  If not, you can just clone the git repository to this system and build directly.  Or if you fork my release, you can clone that.  The latter can be done like this:
 
+        cd ~
         git clone https://github.com/Linwood-F/MusicalPi.git
         cd MusicalPi
         qmake
