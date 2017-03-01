@@ -58,7 +58,7 @@ I chose Ubuntu Mate as the distribution; I liked the clean interface. I have no 
         sudo apt-get update     # I found it necessary to reboot before this would unlock
         sudo apt-get dist-upgrade
 
-- If you are running on a 16G SD card, you may want to free up some space by (for example) getting rid of Libre Office, if you do not plan to use it.  You can via the following, but it only gets you about 250MB: 
+- If you are running on a 16G SD card, you may want to free up some space by (for example) getting rid of Libre Office, if you do not plan to use it.  You can via the following, but it only gets you about 250MB, you get a lot more if you remove the QT5 source after compilation and installation: 
 
         sudo apt-get remove --purge libreoffice*
         sudo apt-get clean
