@@ -10,7 +10,7 @@ I chose Ubuntu Mate as the distribution; I liked the clean interface. I have no 
 
 - Copy the IMG file to the microSD; on Windows I used Win32 Disk Imager, this should produce a bootable disk on the Pi. There is lots of information on other alternatives on the Raspberry Pi site.
 
-- **This requires a 32 Gig SD microSD card.**  It will probably fit on a 16GB if you purge the source directory of QT after you build and install it, though.  And it's pretty close to hitting the 16GB size during that build, but seemed OK. A 32Gig gives you plenty of room.
+- **This is best done with a 32 Gig SD microSD card.**  It will fit on a 16GB if you take steps to minimize disk space.  And it's pretty close to hitting the 16GB size during that build, but seemed OK. A 32Gig gives you plenty of room.
 
 - You may want a keyboard and mouse plugged in to make the following faster (especially cut and paste stuff). 
 
@@ -24,21 +24,21 @@ I chose Ubuntu Mate as the distribution; I liked the clean interface. I have no 
 
 - Set the computer name and ID, and set auto-login (so when the piano powers up it is available; if you prefer to have to log in that is fine also). 
 
-- After it boots the first time, due to a bug in the distribution, wifi is not available; try rebooting a second time, or initially use a physical connection.
+- After it boots the first time, due to a bug in the distribution, if wifi is not available; try rebooting a second time, or initially use a physical connection.  The .02 version seemed OK, but just in case.
 
 - If you may need the on-screen keyboard; run this by using the universal access option from the left pulldown (we will make it automatic later).
 
-- Run the Raspberry Pi information option from the Welcome screen, and look a page or so down and run the option to expand the disk space.
+- Run the Raspberry Pi information option from the Welcome screen, and look a page or so down and run the option to expand the disk space. It should already be done (a new feature on 16.04.02).  If not run it.
 
 - Now you should be able to select the wifi from the pull down menu on the top right, and connect. If entering a long password, you may not have time to do so with the touch keyboard, but you can edit the connection manually and enter the password there.  Or you can defer this (we'll fix it later) if using a physical cable.
 
-- Once you get connected it is likely easier to do the rest from a ssh terminal session. SSH may not be installed on desktop by default, if not, open a terminal session and do **sudo apt-get install ssh** to get it available (I think it will come with the Mate Pi version, it is not on the default ubuntu for intel, but different versions may vary).
+- Once you get connected it is likely easier to do the rest from a ssh terminal session. SSH is installed in 16.04.02 by default but disabled.  Start a terminal session from the desktop and:
 
-- Reboot so you get a clean boot with all the disk available.
+        sudo systemctl enable ssh 
 
-- Once back up, connect via SSH from a real terminal so you can do cut and pastes; if the name does not work for DNS, start a terminal session from the connected screen and enter **ifconfig** and get the IP (or get it from your DHCP server).  You may (probably will) need to also issue the command following command (sometimes it appears it is disabled by default):
+- Reboot so you get a clean boot with all the disk available, and ssh should now be available.
 
-        systemctl enable ssh 
+- Once back up, connect via SSH from a real terminal so you can do cut and pastes; if the name does not work for DNS, start a terminal session from the connected screen and enter **ifconfig** and get the IP (or get it from your DHCP server).  
 
 ##Config Best Done from a Real Keyboard/Mouse (e.g. ssh session)
 
