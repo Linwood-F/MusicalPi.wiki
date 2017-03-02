@@ -117,8 +117,7 @@ Note that compiling QT especially is very intensive, and the Pi 3B cannot handle
 
 - Continue with the configure, but note the documentation recommends using -no-gtkstyle, but I could not get that to work (it says there is no such parameter).    I tried a number of things for configure, some aimed at getting webkit to build (but not needed for this project). These should work, but by no means is it necessarily the best. Note this sets up for an install to the default (distro) location, NOT the usual /usr/local location for home-built code. Note also that the make will take many hours (about 8 when I last did it, but depends a lot on your setup). 
 
-         ~/qt5/configure -confirm-license  -opensource -prefix /usr  -qt-pcre
-
+        ~/qt5/configure -confirm-license  -opensource -nomake examples -nomake tests -prefix /usr  -qt-pcre
         make -j4    # number of cores after the j
 
 - All the rest assumes things go in the normal place; you could work from your shadow directory, but this installs:
