@@ -120,6 +120,11 @@ Note that compiling QT especially is very intensive, and the Pi 3B cannot handle
         ~/qt5/configure -confirm-license  -opensource -nomake examples -nomake tests -prefix /usr  -qt-pcre
         make -j4    # number of cores after the j
 
+- If you are trying to build on a 16GB card, you may now be almost out of space.  If so, you might want to delete the swap file used, as the rest should be OK with the memory present. On my last build (with Libre Office gone) I had about 900 MB left at this stage, and it went up to about 2.5G free with the swap file gone.  This is not needed if you have a 32 GB card.
+
+        sudo swapoff /mnt/mmcblk0p2/swap.file
+        sudo rm /mnt/mmcblk0p2/swap.file
+
 - All the rest assumes things go in the normal place; you could work from your shadow directory, but this installs:
 
         sudo make install -j4
