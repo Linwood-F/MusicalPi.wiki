@@ -43,7 +43,7 @@ During initial configuration, after connecting to the guest, choose defaults exc
         sudo apt-get install libatspi2.0-dev libdbus-1-dev
         sudo apt-get install libsqlite3-dev sqlite3 sqlite libsqlite0-dev  cifs-utils libegl1-mesa-dev
         sudo apt-get install libfontconfig1-dev
-        sudo apt-get install cmake libjpeg-turbo8-dev libtiff5-dev 
+        sudo apt-get install cmake libjpeg-turbo8-dev libtiff5-dev libopenjpeg-dev
 
 - Now create a build directory for QTCreator and QT itself, and pull those down and build.  They are built in "shadow" directories based on QT's recommendations.  First qt itself:
 
