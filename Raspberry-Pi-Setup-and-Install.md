@@ -146,6 +146,8 @@ Note that compiling QT especially is very intensive, and the Pi 3B cannot handle
         make -j4
         sudo make install 
 
+- Note that the above requests the path be the non-local default, but when I run it, poppler ignores the prefix and installs in /usr/local, so make sure there's not also a distro/ppa installed version in /usr.
+
 - If you are using a development system, you may want to copy software from there to this system.  If not, you can just clone the git repository to this system and build directly.  Or if you fork my release, you can clone that.  The latter can be done like this:
 
         cd ~
