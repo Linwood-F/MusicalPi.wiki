@@ -84,6 +84,8 @@ During initial configuration, after connecting to the guest, choose defaults exc
         make -j4
         sudo make install 
 
+- Note that the above requests the path be the non-local default, but when I run it, poppler ignores the prefix and installs in /usr/local, so make sure there's not also a distro/ppa installed version in /usr.
+
 ##Configure Calibre share
 
 - If you have Caibre on a windows system, set up a share for it.  This example points to a drive, and then lets the path be defined in the program; you could put to the explicit folder with Calibre in this as well, just adjust the code as appropriate for the path name.  This is not a terribly secure way to put in the password, but you can use other techniques if needed: 
