@@ -92,8 +92,10 @@ During initial configuration, after connecting to the guest, choose defaults exc
  
         sudo mkdir -p /mnt/hostname/folder   
         sudo nano  /etc/fstab      # and add the line:   
-            //hostname.domain/folder /mnt/hostname/folder cifs   username=yourwindowsname,password=yourwindowspassword,iocharset=utf8,sec=ntlm,uid=linuxuser,gid=linuxuser 0 0
+            //hostname.domain/folder /mnt/hostname/folder cifs   username=yourwindowsname,password=yourwindowspassword,iocharset=utf8,sec=ntlm,uid=linuxuser,gid=linuxuser,nobrl 0 0
         sudo mount -a   # check for errors   
+
+- I don't know what the nobrl does, but it is required for write access as is the ownership by the unix id that will use it.
 
 ##Configure XWindows 
 
