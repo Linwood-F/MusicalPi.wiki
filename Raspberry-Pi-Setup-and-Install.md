@@ -90,7 +90,7 @@ I chose Ubuntu Mate as the distribution; I liked the clean interface. I have no 
             //hostname.domain/folder /mnt/hostname/folder cifs   username=yourwindowsname,password=yourwindowspassword,iocharset=utf8,sec=ntlm,uid=linuxuser,gid=linuxuser,nobrl 0 0
         sudo mount -a   # check for errors   
 
-- I don't actually know what the nobrl is for, but it is required for write access.
+- The "nobrl" (No Byte Range Locking) is required for write access to the database. It is worth noting that concurrent write access to a SQLite database on a share is not recommended, and using the write feature may introduce a corruption risk to the shared database, especially if you update Calibre at the same instant MusicalPi updates it.  MusicalPi reduces that risk by holding the database open only for the instant it needs to write. 
 
 ##Pull down software and build
 
