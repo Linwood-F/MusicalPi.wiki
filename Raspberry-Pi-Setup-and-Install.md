@@ -18,7 +18,7 @@ I chose Ubuntu Mate as the distribution; I liked the clean interface. I have no 
 
 - Put the card in the pi and boot.
 
-##Initial Pi Configuration
+**Initial Pi Configuration**
 
 - Go through the startup. To use the visual keyboard you need to choose that profile from the top right corner.
 
@@ -40,7 +40,7 @@ I chose Ubuntu Mate as the distribution; I liked the clean interface. I have no 
 
 - Once back up, connect via SSH from a real terminal so you can do cut and pastes; if the name does not work for DNS, start a terminal session from the connected screen and enter **ifconfig** and get the IP (or get it from your DHCP server).  
 
-##Config Best Done from a Real Keyboard/Mouse (e.g. ssh session)
+**Config Best Done from a Real Keyboard/Mouse (e.g. ssh session)**
 
 - You can use the wifi connection manager and let it connect automatically, or it may be better to hardcode the wlan info at this point by editing the /etc/network/interfaces file: 
 
@@ -81,7 +81,7 @@ I chose Ubuntu Mate as the distribution; I liked the clean interface. I have no 
         sudo apt-get install git cifs-utils libasound2-dev libfontconfig1-dev libfreetype6-dev libx11-dev libxext-dev libxfixes-dev libxi-dev libxrender-dev libxcb1-dev libx11-xcb-dev libxcb-glx0-dev build-essential perl python git  '^libxcb.*-dev' libx11-xcb-dev libglu1-mesa-dev libxrender-dev libxi-dev libatspi2.0-dev libdbus-1-dev libsqlite3-dev sqlite3 sqlite libsqlite0-dev  cifs-utils libegl1-mesa-dev libfontconfig1-dev cmake libjpeg-turbo8-dev libtiff5-dev libopenjpeg-dev
 
 
-##Configure Calibre share
+**Configure Calibre share**
 
 - If you have Caibre on a windows system, set up a share for it.  This example points to a drive, and then lets the path be defined in the program; you could put to the explicit folder with Calibre in this as well, just adjust the code as appropriate for the path name.  This is not a terribly secure way to put in the password, but you can use other techniques if needed: 
  
@@ -92,7 +92,7 @@ I chose Ubuntu Mate as the distribution; I liked the clean interface. I have no 
 
 - The "nobrl" (No Byte Range Locking) is required for write access to the database. It is worth noting that concurrent write access to a SQLite database on a share is not recommended, and using the write feature may introduce a corruption risk to the shared database, especially if you update Calibre at the same instant MusicalPi updates it.  MusicalPi reduces that risk by holding the database open only for the instant it needs to write. 
 
-##Pull down software and build
+**Pull down software and build**
 
 For this iteration I am building QT (but not QTCreator), Poppler, and obviously my software from sources. This gets us the latest QT version, though as far as I know the distro version will work (I did it this way to get another piece of software to work, then decided not to use it, but decided I liked running on later versions just in case and did not go back). It uses ALSA from the distro version (already installed above).  If you are not working on a "real" system for development, you may want to build QTCreator (the steps in my Hyper-V version should work here, though I did not try). 
 
@@ -158,7 +158,7 @@ Note that compiling QT especially is very intensive, and the Pi 3B cannot handle
         qmake
         make -j4
 
-###In your Calibre library:
+**In your Calibre library:**
 
 - Put in PDF's that are music
 
@@ -166,7 +166,7 @@ Note that compiling QT especially is very intensive, and the Pi 3B cannot handle
 
 - Tag each PDF that is musing with the tag "Music" (you can change this if desired in the constants)
 
-###Try It
+**Try It**
 
 - Now if you run the project you should see your library appear and be able to display music.	
 
