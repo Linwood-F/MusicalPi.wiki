@@ -2,7 +2,7 @@ These are the steps I used for my Pi setup. It contained a Dell Touchscreen hook
 
 I chose Ubuntu Mate as the distribution; I liked the clean interface. I have no reason to think other distributions will not work, but have not tested any others.
 
-##Configure microSD Card
+#Configure microSD Card
 
 - Download Ubuntu Mate for Pi (as of this writing here), I used 16.04.02 ([general download page](https://ubuntu-mate.org/download/)
 
