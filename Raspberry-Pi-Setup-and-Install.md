@@ -172,7 +172,7 @@ Note that compiling QT especially is very intensive, and the Pi 3B cannot handle
 
 - Note that most settings are not in piconstants.h but in the settings file, which has defaults contained in the oursettings.cpp file.  However, rather than changing them there, just run the program (let it fail on the library -- hopefully it will at least run), and go into settings and correct paths, midi ports, etc.  Midi port only matters if you have an external midi keyboard.
 
-##Setup to start automatically
+**Setup to start automatically**
 
 I find the simplest is to place an entry for auto-start.  
 
@@ -207,7 +207,7 @@ Finally it is handy to have the application listed in the menus and on the deskt
     ln ~/.config/autostart/startMusicalPi.desktop  ~/Desktop/MusicalPi.desktop
     chmod +x  ~/.config/autostart/startMusicalPi.desktop
 
-##Reboot and try it
+**Reboot and try it**
 
 Hopefully it will start and run, and see the library.
 
