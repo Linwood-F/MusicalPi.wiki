@@ -174,9 +174,9 @@ Note that compiling QT especially is very intensive, and the Pi 3B cannot handle
 
 **Setup to start automatically**
 
-I find the simplest is to place an entry for auto-start.  
+I find the simplest is to place an entry for auto-start, but since we want these in desktop put them there:  
 
-    nano ~/.config/autostart/startMusicalPi.desktop    # create file and add lines as follows
+    nano ~/Desktop/startMusicalPi.desktop    # create file and add lines as follows
     [Desktop Entry]
     Type=Application
     Path=/home/useraccount/MusicalPi
@@ -188,7 +188,21 @@ I find the simplest is to place an entry for auto-start.
     Categories=Utility
 
 
-This should automatically invoke the program on startup. I also found that despite having everything I could find set up, Onboard would not routinely start on startup, and needed to be manually invoked. This seemed to work around it:
+This should put the the program on the desktop (we'll autostart in a minute). 
+
+If you are using a player system, like my pianodisc, you may find you want to run Rhythmbox (or some other music player) as well.  I wanted the library off on the share, not on the Pi itself where it can be lost. I did that by: 
+
+    nano ~/Desktop/startRhythmbox.desktop    
+    [Desktop Entry]
+    Type=Application
+    Path=/mnt/hostname/folder/rhythmbox_library
+    Exec=/usr/bin/rhythmbox --rhythmdb-file /mnt/hostname/folder/rhythmbox_library/rhythmdb.xml --playlists-file /mnt/hostname/folder/rhythmbox_library/playlists.xml
+    Name=Rhythmbox
+    Comment=Pianodisk Player
+    Icon=/home/account/MusicalPi/MusicalPi.gif
+    Categories=Utility
+
+I also found that despite having everything I could find set up, Onboard would not routinely start on startup, and needed to be manually invoked. This seemed to work around it:
  
     nano ~/.config/autostart/startOnboard.desktop    # create file and add lines as follows
     [Desktop Entry]
@@ -199,13 +213,13 @@ This should automatically invoke the program on startup. I also found that despi
     Name=Virtual Keyboard
     Comment=Virtual Keyboard
 
-
 Finally it is handy to have the application listed in the menus and on the desktop, that can be done as follows.  The same file can be used for all three purposes. This puts it into the Utilities (Accessories) menu, you can adjust as you prefer: 
 
     mkdir -p ~/.local/share/applications
-    ln ~/.config/autostart/startMusicalPi.desktop  ~/.local/share/applications/MusicalPi.desktop
-    ln ~/.config/autostart/startMusicalPi.desktop  ~/Desktop/MusicalPi.desktop
-    chmod +x  ~/.config/autostart/startMusicalPi.desktop
+    ln ~/Desktop/startMusicalPi.desktop  ~/.local/share/applications/MusicalPi.desktop
+    ln ~/Desktop/startMusicalPi.desktop  ~/.config/autostart/MusicalPi.desktop
+    chmod +x  ~/Desktop/startMusicalPi.desktop
+    chmod +x  ~/Desktop/startRhythmbox.desktop
 
 **Reboot and try it**
 
