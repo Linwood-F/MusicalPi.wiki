@@ -220,6 +220,7 @@ Finally it is handy to have the application listed in the menus and on the deskt
     ln ~/Desktop/startMusicalPi.desktop  ~/.config/autostart/MusicalPi.desktop
     chmod +x  ~/Desktop/startMusicalPi.desktop
     chmod +x  ~/Desktop/startRhythmbox.desktop
+    chmod +x  ~/.config/autostart/startOnboard.desktop
 
 **Reboot and try it**
 
