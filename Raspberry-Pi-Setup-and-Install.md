@@ -64,8 +64,9 @@ I chose Ubuntu Mate as the distribution; I liked the clean interface. I have no 
         sudo apt-get clean
         sudo apt-get autoremove
 
-- The following commands generally update the onboard keyboard, lock screen, etc.: 
+- The following commands generally update the onboard keyboard, lock screen, etc.  I found that this required (at least most times -- it worked occasionally) being run from the actual touchscreen session, so put it in a file as follows: 
 
+        nano dodbus  # add the following lines
         gsettings set  org.mate.screensaver   lock-enabled      false
         gsettings set  org.onboard.auto-show  enabled           true 
         gsettings set  org.onboard.auto-show  hide-on-key-press false
@@ -73,6 +74,10 @@ I chose Ubuntu Mate as the distribution; I liked the clean interface. I have no 
         gsettings set  org.onboard            layout            "/usr/share/onboard/Full Keyboard.onboard"
         dbus-launch gsettings set org.mate.interface accessibility true
         dbus-launch gsettings set org.gnome.desktop.a11y.applications screen-keyboard-enabled false
+
+        chmod +x dodbus
+        # from the touch screen (terminal or run from the file browser)
+        ./dodbus    
 
 - To run the keyboard in auto-show mode you need accessibility enabled.  The above tries (and a few other things I attempted) would not work, so the very first time you activate Onboard (and you should now on the touchscreen), it will prompt to enable accessibility.  Do so and log out/in.
 
