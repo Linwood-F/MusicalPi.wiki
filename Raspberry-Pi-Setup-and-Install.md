@@ -68,6 +68,7 @@ I chose Ubuntu Mate as the distribution; I liked the clean interface. I have no 
 - The following commands generally update the onboard keyboard, lock screen, etc.  I found that this required (at least most times -- it worked occasionally) being run from the actual touchscreen session, so put it in a file as follows: 
 
         nano dodbus  # add the following lines
+        
         gsettings set  org.mate.screensaver   lock-enabled      false
         gsettings set  org.onboard.auto-show  enabled           true 
         gsettings set  org.onboard.auto-show  hide-on-key-press false
@@ -111,12 +112,12 @@ For this iteration I am building QT (but not QTCreator), Poppler, and obviously 
 
 Note that compiling QT especially is very intensive, and the Pi 3B cannot handle it due to memory out of the box. To correct that, below I install a swap area for portions of the build that needed more memory.  This is temporary and goes away; the normal runtime does not need it.
 
-- Set up swap file for subsequent builds (be sure again, that you expanded the disk size as above).  In the following be sure to adjust for differences in device name if they appear.  Note this creates a permanent swap file, but it is not permanently in use, so if you reboot only the last item need be done again.  I found the device name changed from the 16.04 to 16.04.02 version, so yours may be different also.
+- Set up swap file for subsequent builds (be sure again, that you expanded the disk size as above).  In the following be sure to adjust for differences in device name if they appear.  Note this creates a permanent swap file, but it is not permanently in use, so if you reboot only the last item need be done again.  I found the device name changed from the 16.04 to 16.04.02 version, so yours may be different also.  This does 1GB which is a balance between room for the compile and room on the disk.
 
         sudo fdisk -l    # find device name, e.g. /dev/mmcblk0p2
-        sudo  mkdir /mnt/mmcblk0p2
+        sudo mkdir /mnt/mmcblk0p2
         sudo mount /dev/mmcblk0p2  /mnt/mmcblk0p2
-        sudo dd if=/dev/zero of=/mnt/mmcblk0p2/swap.file bs=1M count=2048
+        sudo dd if=/dev/zero of=/mnt/mmcblk0p2/swap.file bs=1M count=1024
         sudo mkswap /mnt/mmcblk0p2/swap.file
         sudo chmod 600 /mnt/mmcblk0p2/swap.file
         sudo swapon /mnt/mmcblk0p2/swap.file
