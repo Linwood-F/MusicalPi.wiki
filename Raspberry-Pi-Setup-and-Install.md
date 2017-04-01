@@ -81,6 +81,13 @@ I chose Ubuntu Mate as the distribution; I liked the clean interface. I have no 
 
 - To run the keyboard in auto-show mode you need accessibility enabled.  The above tries (and a few other things I attempted) would not work, so the very first time you activate Onboard (and you should now on the touchscreen), it will prompt to enable accessibility.  Do so and log out/in.
 
+- As of this version I found a lot of spurious entries in syslog, and numerous postings on the Pi forums suggest this: change /etc/rsyslog.d/50-default.conf, and comment out this section:
+
+        #daemon.*;mail.*;\
+        #       news.err;\
+        #       *.=debug;*.=info;\
+        #       *.=notice;*.=warn       |/dev/xconsole
+
 - Let's start installing prerequisites.
 
         sudo apt-get install git cifs-utils libasound2-dev libfontconfig1-dev libfreetype6-dev libx11-dev libxext-dev libxfixes-dev libxi-dev libxrender-dev libxcb1-dev libx11-xcb-dev libxcb-glx0-dev build-essential perl python git  '^libxcb.*-dev' libx11-xcb-dev libglu1-mesa-dev libxrender-dev libxi-dev libatspi2.0-dev libdbus-1-dev libsqlite3-dev sqlite3 sqlite libsqlite0-dev  cifs-utils libegl1-mesa-dev libfontconfig1-dev cmake libjpeg-turbo8-dev libtiff5-dev libopenjpeg-dev
