@@ -184,6 +184,45 @@ Note that compiling QT especially is very intensive, and the Pi 3B cannot handle
 
 - Note that most settings are not in piconstants.h but in the settings file, which has defaults contained in the oursettings.cpp file.  However, rather than changing them there, just run the program (let it fail on the library -- hopefully it will at least run), and go into settings and correct paths, midi ports, etc.  Midi port only matters if you have an external midi keyboard.
 
+**Right click doesn't work !! -- Fix it**
+
+A Right-click should be able to be implemented with settings in Xorg.conf to enable a long press.  Despite everything I never got it to work, and fell back to a two-finger gester that was provided on github. It is quite old, but appears to work fine. 
+
+- Install prerequisites: 
+
+        sudo apt-get install libxrandr-dev evtest
+
+- Clone and compile to make sure you can. Adjust by pulling in other prerequisites if needed.
+
+        git clone https://github.com/Plippo/twofing.git
+        cd twofing
+        make   
+
+- Now customize to your touchscreen. Mine is a Dell S2240T, which is a "CoolTouch System", but you can get the details on which kind by running evtest from a terminal window.  Run it, then just hit control-C, and look for this line: 
+
+        Input device ID: bus 0x3 vendor 0x2575 product 0x8753 version 0x110
+
+- Now we customize the make's install section to include this. Look in the folder and copy: 
+
+        cpy  70-touchscreen-egalax.rules  70-my-touchscreen.rules
+
+- Now edit 70-my-touchscreen.rules and adjust so it looks like this, where the vendor, product and name portions are customized for you. Take the name from the name portion of evtest, but it does not have to be the whole thing: 
+
+        SUBSYSTEMS=="usb",ACTION=="add",KERNEL=="event*",ATTRS{idVendor}=="2575",ATTRS{idProduct}=="8753",SYMLINK+="twofingtouch",RUN+="/bin/chmod a+r /dev/twofingtouch"
+        KERNEL=="event*",ATTRS{name}=="CoolTouch System",SYMLINK+="twofingtouch",RUN+="/bin/chmod a+r /dev/twofingtouch"
+
+- Edit the Makefile and change  "70-touchscreen-egalax.rules" to "70-my-touchscreen.rules" so your file gets installed.  This will create a /dev/twofingtouch on the next boot. We also need the daemon to auto-start, since we are doing other auto-starts, do it the same way.  Create ~/.config/autostart/startTwoFing.desktop
+
+        #!/usr/bin/env xdg-open
+        [Desktop Entry]
+        Type=Application
+        Exec=/usr/bin/twofing
+        X-MATE-Autostart-enabled=true
+        Name=twofing
+        Comment=Daemon for right click
+
+- Reboot and test.  You can touch something to select, very quickly touch a second finger (anywhere nearby), then release -- the context menu comes up on the release, not the touch.
+
 **Setup to start automatically**
 
 I find the simplest is to place an entry for auto-start, but since we want these in desktop put them there:  
@@ -199,8 +238,7 @@ I find the simplest is to place an entry for auto-start, but since we want these
     Icon=/home/useraccount/MusicalPi/MusicalPi.gif
     Categories=Utility
 
-
-This should put the the program on the desktop (we'll autostart in a minute). 
+This should put the the program on the desktop (we'll autostart in a minute). Note it may be tempting while debugging to put a Terminal=true in the desktop entry, but that will prevent autostart.
 
 If you are using a player system, like my pianodisc, you may find you want to run Rhythmbox (or some other music player) as well.  I wanted the library off on the share, not on the Pi itself where it can be lost. I did that by: 
 
