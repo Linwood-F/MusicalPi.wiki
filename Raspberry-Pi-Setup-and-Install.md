@@ -51,7 +51,7 @@ I chose Ubuntu Mate as the distribution; I liked the clean interface. I have no 
 
 - If necessary put in a reservation.  You could also change the above to hard code the IP address in addition to the SSID/password.
 
-- Consider updating the Pi firmware, e.g. from [here](https://github.com/Hexxeh/rpi-update). 
+- Consider updating the Pi firmware, e.g. from [here](https://github.com/Hexxeh/rpi-update). Note: It is not at all clear this is appropriate. There are postings indicating that a dist-upgrade (as below) is all you want for Jessie, but I have not been able to confirm if they work for Mate, and have seen some indications of mis-matched kernels when using it, so do your own research or maybe safest skip this step.
 
 - Update the distribution: 
 
