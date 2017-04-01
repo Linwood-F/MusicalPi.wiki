@@ -35,6 +35,7 @@ I chose Ubuntu Mate as the distribution; I liked the clean interface. I have no 
 - Once you get connected it is likely easier to do the rest from a ssh terminal session. SSH is installed in 16.04.02 by default but disabled.  Start a terminal session from the desktop and:
 
         sudo systemctl enable ssh 
+        sudo systemctl start ssh       # if you want to try before the reboot
 
 - Reboot so you get a clean boot with all the disk available, and ssh should now be available.
 
