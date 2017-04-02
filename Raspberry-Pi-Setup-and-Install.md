@@ -218,11 +218,11 @@ I used a USB Audio converter to try to get better quality - it was somewhat impr
 
 I put the rhythmbox library and playlists on my share (the shortcut below demonstrates).
 
-For use with a touchscreen, you may want to change the font size.  You can do that from the System, Preferances, Look and Feel, Appearance, and go to the fonts, and change the Application Font to 16 or so. Adjust as you see fit. This changes all applications generally but not the Musical Pi program, which is already sized for touch screens.
+For use with a touchscreen, you may want to change the font size.  You can do that from the System, Preferences, Look and Feel, Appearance, and go to the fonts, and change the Application Font to 16 or so. Adjust as you see fit. This changes all applications generally but not the Musical Pi program, which is already sized for touch screens.
 
 If you used a different audio device, you need to use the menu for Sound to change it to be the default output.
 
-Beware that Rhythmbox's volume beings at 100%.
+Beware that Rhythmbox's volume beings at 100%.  Also, you may want to go into the menu's Sound option and turn off keyboard and window sounds (otherwise you get clicks and pops through the speakers if you are connected to the Piano's sound system).
 
 **Right click doesn't work !! -- Fix it**
 
