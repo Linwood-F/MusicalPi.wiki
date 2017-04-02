@@ -218,11 +218,17 @@ I used a USB Audio converter to try to get better quality - it was somewhat impr
 
 I put the rhythmbox library and playlists on my share (the shortcut below demonstrates).
 
-For use 
+For use with a touchscreen, you may want to change the font size.  You can do that from the System, Preferances, Look and Feel, Appearance, and go to the fonts, and change the Application Font to 16 or so. Adjust as you see fit. This changes all applications generally but not the Musical Pi program, which is already sized for touch screens.
+
+If you used a different audio device, you need to use the menu for Sound to change it to be the default output.
+
+Beware that Rhythmbox's volume beings at 100%.
 
 **Right click doesn't work !! -- Fix it**
 
-A Right-click should be able to be implemented with settings in Xorg.conf to enable a long press.  Despite everything I never got it to work, and fell back to a two-finger gester that was provided on github. It is quite old, but appears to work fine. 
+As soon as you decide to add a song to a playlist in Rhythmbox, you will see it requires a right-click, and it will not work.
+
+A Right-click should be able to be implemented with settings in Xorg.conf to enable a long press.  Despite everything I never got it to work, and fell back to a two-finger gesture that was provided on github. It is quite old, but appears to work fine. 
 
 - Install prerequisites: 
 
