@@ -10,7 +10,7 @@ I chose Ubuntu Mate as the distribution; I liked the clean interface. I have no 
 
 - Copy the IMG file to the microSD; on Windows I used Win32 Disk Imager, this should produce a bootable disk on the Pi. There is lots of information on other alternatives on the Raspberry Pi site.
 
-- **This is best done with a 32 Gig SD microSD card.**  It will fit on a 16GB if you take steps to minimize disk space.  And it's pretty close to hitting the 16GB size during that build, but seemed OK. A 32Gig gives you plenty of room.
+- **This is best done with a 32 Gig SD microSD card.**  It will fit on a 16GB if you take steps to minimize disk space.  While close to hitting the 16GB size during that build, it did complete when I last ran it. A 32Gig gives you plenty of room.
 
 - You may want a keyboard and mouse plugged in to make the following faster (especially cut and paste stuff). 
 
@@ -135,8 +135,8 @@ Note that compiling QT especially is very intensive, and the Pi 3B cannot handle
 - Continue with the configure, but note the documentation recommends using -no-gtkstyle, but I could not get that to work (it says there is no such parameter).    I tried a number of things for configure, some aimed at getting webkit to build (but not needed for this project). These should work, but by no means is it necessarily the best. Note this sets up for an install to the default (distro) location, NOT the usual /usr/local location for home-built code. Note also that the make will take many hours (about 8 when I last did it, but depends a lot on your setup). Also, my last build caused the Pi to thermal limit due to the "j4". If you have good heat sinks and some airflow the "j4" is good; with no heat sinks or running in a case, consider using a smaller number to compile more slowly (and at a lower temperature).
 
         cd ~/qt-build   ## be sure you are there not the qt5 folder
-        ~/qt5/configure -confirm-license  -opensource -nomake examples -nomake tests -prefix /usr  -qt-pcre
-        make -j4    # number of cores after the j
+        ~/qt5/configure -confirm-license -opensource -reduce-exports -nomake examples -no-compile-examples -skip qtwayland -nomake tests -release -prefix /usr  -qt-pcre -evdev
+        make -j3    # number of cores after the j
 
 - If you are trying to build on a 16GB card, you may now be almost out of space.  If so, you might want to delete the swap file used, as the rest should be OK with the memory present. On my last build (with Libre Office gone) I had about 900 MB left at this stage, and it went up to about 2.5G free with the swap file gone.  This is not needed if you have a 32 GB card.
 
@@ -173,6 +173,8 @@ Note that compiling QT especially is very intensive, and the Pi 3B cannot handle
         cd MusicalPi
         qmake
         make -j4
+
+- For reference, following the above, at this point I had 1.2G available on the 16GB card at this point, so close but still ample room.
 
 **In your Calibre library:**
 
