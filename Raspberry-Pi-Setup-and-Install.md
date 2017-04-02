@@ -1,6 +1,6 @@
-These are the steps I used for my Pi setup. It contained a Dell Touchscreen hooked up via HDMI and USB, but no other outside hardware other than power; the Bluetooth and Wifi are used for connectivity.  The Piano I used has a midi player built in, and the program can (optionally) support one via ALSA and a USB Midi port.
+These are the steps I used for my Pi setup. It contained a Dell Touchscreen hooked up via HDMI and USB, a USB Audio dongle (for better quality audio output), and a bluetooth pedal for page turns. No soldering iron required. The Piano I used has a midi player built in (it is a PianoDisc system), and the program can (optionally) support one via ALSA and a USB Midi port. I also used the media capabilities in the Pi for playing Pianodisc music (which is audio-encoded midi, for which they have a large collection). 
 
-I chose Ubuntu Mate as the distribution; I liked the clean interface. I have no reason to think other distributions will not work, but have not tested any others.
+I chose Ubuntu Mate as the distribution; I liked the clean interface. I believe that the standard Raspian distribution will work generally, but i had trouble getting a decent virtual on-screen keyboard to work. In Mate, Onboard is available and works quite nicely, so it was a deciding factor.
 
 **Configure microSD Card**
 
@@ -189,6 +189,36 @@ Note that compiling QT especially is very intensive, and the Pi 3B cannot handle
 - Now if you run the project you should see your library appear and be able to display music.	
 
 - Note that most settings are not in piconstants.h but in the settings file, which has defaults contained in the oursettings.cpp file.  However, rather than changing them there, just run the program (let it fail on the library -- hopefully it will at least run), and go into settings and correct paths, midi ports, etc.  Midi port only matters if you have an external midi keyboard.
+
+**RhythmBox and Pianodisc music** 
+
+Here begins a long story I will just skip, of trying to get the Pi to take the place of the Apple Airport Express that comes with every Pianodisc system. Instead just some solutions. I decided we wanted to move our Pianodisc music library (over 1000 songs of piano or piano + accompaniment) onto the new MusicalPi system, so one could play not only Midi from there, but also the purpose-arranged Pianodisc music.  That music is audio, not midi, and no converter (other than their hardware) could be found for changing to Midi.  Plus many tracks have accompaniment, e.g. orchestra, and that requires audio. The Pianodisc standard is iTunes, through Airplay.
+
+I experimented with various iTunes look-alike, but Apples encryption made actually using the Airplay problematic, so I shifted to using the Pi's output itself, and playing directly there. Doing that offered several alternatives, like Rhythmbox (in the distro), Audacious, etc.  I settled on the relatively straightforward path of Rhythmbox. Getting it to play the audio requires a few extra pieces: 
+
+    sudo apt-get install ubuntu-restricted-extras
+
+I'm not sure I fully understand this, but those are items they cannot put in the main distro for copyright/IP issues (but yet they can be in a distro and be installed?).  Maybe it's that it prompts for a license acceptance.  Anyway, install the above. Now, if you also want to be able to do airplay TO the Pi (i.e. play music from your iPhone, etc. to the Pi's audio output), install this: 
+
+    sudo apt-get install shairport-sync 
+
+Edit the file /etc/shairport-sync.conf and adjust as follows: 
+
+    In the general section, put a name for your system: 
+
+        name = "MusicalPi Pianodisc";
+        output_backend = "alsa"; 
+        drift_tolerance_in_seconds=0.010;
+    
+    If you are using the built-in audio, also add: 
+
+        volume_range_db = 30; 
+
+I used a USB Audio converter to try to get better quality - it was somewhat improved, but not a huge difference. I may have been better off with one of the daughter cards with a more serious DAC. The only issue I am finding though is the pianodisc calibration for levels does not respond properly to the Pi's output (you can calibrate with a direct connection from an iPhone, etc., then just use that calibration). 
+
+I put the rhythmbox library and playlists on my share (the shortcut below demonstrates).
+
+For use 
 
 **Right click doesn't work !! -- Fix it**
 
