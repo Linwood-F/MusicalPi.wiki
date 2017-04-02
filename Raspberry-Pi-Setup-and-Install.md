@@ -210,7 +210,7 @@ A Right-click should be able to be implemented with settings in Xorg.conf to ena
 
 - Now we customize the make's install section to include this. Look in the folder and copy: 
 
-        cpy  70-touchscreen-egalax.rules  70-my-touchscreen.rules
+        cp  70-touchscreen-egalax.rules  70-my-touchscreen.rules
 
 - Now edit 70-my-touchscreen.rules and adjust so it looks like this, where the vendor, product and name portions are customized for you. Take the name from the name portion of evtest, but it does not have to be the whole thing: 
 
