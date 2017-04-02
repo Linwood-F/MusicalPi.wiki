@@ -217,7 +217,11 @@ A Right-click should be able to be implemented with settings in Xorg.conf to ena
         SUBSYSTEMS=="usb",ACTION=="add",KERNEL=="event*",ATTRS{idVendor}=="2575",ATTRS{idProduct}=="8753",SYMLINK+="twofingtouch",RUN+="/bin/chmod a+r /dev/twofingtouch"
         KERNEL=="event*",ATTRS{name}=="CoolTouch System",SYMLINK+="twofingtouch",RUN+="/bin/chmod a+r /dev/twofingtouch"
 
-- Edit the Makefile and change  "70-touchscreen-egalax.rules" to "70-my-touchscreen.rules" so your file gets installed.  This will create a /dev/twofingtouch on the next boot. We also need the daemon to auto-start, since we are doing other auto-starts, do it the same way.  Create ~/.config/autostart/startTwoFing.desktop
+- Edit the Makefile and change  "70-touchscreen-egalax.rules" to "70-my-touchscreen.rules" so your file gets installed, then:
+
+        sudo make install 
+
+- This will create a /dev/twofingtouch on the next boot. We also need the daemon to auto-start, since we are doing other auto-starts, do it the same way.  Create ~/.config/autostart/startTwoFing.desktop
 
         #!/usr/bin/env xdg-open
         [Desktop Entry]
