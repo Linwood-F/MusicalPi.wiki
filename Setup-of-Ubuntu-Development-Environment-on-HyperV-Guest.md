@@ -4,7 +4,7 @@ This is a script to configure a development environment as a Hyper-V Guest on Wi
 
 This set of instructions builds poppler and qt5 and qtcreator from source, so it is the most current. I do not think that is necessary, as I believe the code uses nothing that is not in QT5.5.1 which is what was present in the distro versions last time I looked.  Some details [here](https://wiki.qt.io/Building_Qt_5_from_Git) and [here](https://wiki.qt.io/Building_Qt_Creator_from_Git).
 
-**Create Hyper-V Guest
+**Create Hyper-V Guest**
 
 During HyperV Creation choose: 
 
@@ -13,7 +13,7 @@ During HyperV Creation choose:
 - Used Ubuntu 16.04.02 desktop image
 - Set secure boot off, two processors (or more or less as you like) 
 
-##Initial configure
+**Initial configure**
 
 During initial configuration, after connecting to the guest, choose defaults except as noted:
 
@@ -86,7 +86,7 @@ During initial configuration, after connecting to the guest, choose defaults exc
 
 - Note that the above requests the path be the non-local default, but when I run it, poppler ignores the prefix and installs in /usr/local, so make sure there's not also a distro/ppa installed version in /usr.
 
-##Configure Calibre share
+**Configure Calibre share**
 
 - If you have Caibre on a windows system, set up a share for it.  This example points to a drive, and then lets the path be defined in the program; you could put to the explicit folder with Calibre in this as well, just adjust the code as appropriate for the path name.  This is not a terribly secure way to put in the password, but you can use other techniques if needed: 
  
@@ -97,7 +97,7 @@ During initial configuration, after connecting to the guest, choose defaults exc
 
 - The "nobrl" (No Byte Range Locking) is required for write access to the database. It is worth noting that concurrent write access to a SQLite database on a share is not recommended, and using the write feature may introduce a corruption risk to the shared database, especially if you update Calibre at the same instant MusicalPi updates it.  MusicalPi reduces that risk by holding the database open only for the instant it needs to write. 
 
-##Configure XWindows 
+**Configure XWindows **
 
 - Install your favorite X11 server on Windows; I used Xming, and am launching from the SSH terminal not the XLaunch but either can work.  Now see if qtcreator works: 
 
@@ -105,7 +105,7 @@ During initial configuration, after connecting to the guest, choose defaults exc
 
 - If the above does not work, try xclock to see if the issue is in QT or otherwise.
 
-##Configure git for your use: 
+**Configure git for your use: **
 
 Using git is optional, you could also just download a zip from there. There are a myriad of ways to set git up, what to preset, etc.  This is just a starting point.  The clone gives the URL to the project. 
 
@@ -130,7 +130,7 @@ Using git is optional, you could also just download a zip from there. There are 
 
 - Review the header file piconstants.h, this contains configuration specific information. In particular you must adjust the MUSICALPI_CALIBRE_PATH constant, maybe others.
 
-###In your Calibre library:
+**In your Calibre library:**
 
 - Put in PDF's that are music
 
@@ -138,7 +138,7 @@ Using git is optional, you could also just download a zip from there. There are 
 
 - Tag each PDF that is musing with the tag "Music" (you can change this if desired in the constants)
 
-###Try It
+**Try It**
 
 - Now if you run the project you should see your library appear and be able to display music.	
 
@@ -148,7 +148,7 @@ Using git is optional, you could also just download a zip from there. There are 
 
 - Review this (https://www.leferguson.com/musicalpi-piano-sheet-music-display-qt-version-runs/) for some running tips.
 
-###Using Midi over network 
+**Using Midi over network **
 
 The Hyper-V obviously will not have a USB port for connection to a midi device.  If you have the Pi on a piano with a midi device, you can of course just play there, not in the Hyper-V environment.  There is another option however - qmidinet. 
 
