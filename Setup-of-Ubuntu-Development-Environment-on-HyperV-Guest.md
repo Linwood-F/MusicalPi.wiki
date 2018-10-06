@@ -4,7 +4,7 @@ This is a script to configure a development environment as a Hyper-V Guest on Wi
 
 This set of instructions builds poppler and qt5 and qtcreator from source, so it is the most current. I do not think that is necessary, as I believe the code uses nothing that is not in QT5.5.1 which is what was present in the distro versions last time I looked.  Some details [here](https://wiki.qt.io/Building_Qt_5_from_Git) and [here](https://wiki.qt.io/Building_Qt_Creator_from_Git).
 
-##Create Hyper-V Guest
+**Create Hyper-V Guest
 
 During HyperV Creation choose: 
 
