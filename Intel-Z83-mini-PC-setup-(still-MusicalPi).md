@@ -1,0 +1,290 @@
+These are the steps I used for my Mini PC setup, based on the Z83 (min was specifically one from "jack'shop" on Amazon, 2G X5-Z8350 for $99, which really seems associated with minisforum as a brand). I believe it to be fairly typical of Z83 systems though the accompanying sound and wifi chips may vary.  
+
+I use Dell Touchscreen (S2240T) hooked up via HDMI and USB and a bluetooth pedal for page turns. The Piano I used has a midi player built in (it is a PianoDisc system), and the program can (optionally) support one via ALSA and a USB Midi port. I also used the media capabilities in Linux for playing Pianodisc music (which is audio-encoded midi, for which they have a large collection). 
+
+I had previously used Ubuntu Mate, but with 18.04 and 18.10 the OnBoard keyboard is totally broken (https://bugs.launchpad.net/ubuntu-mate/+bug/1792787), so I switched to Ubuntu (plain) and its pretty limited keyboard, which while VERY limited at least works.
+
+I also found that 18.10 fixed some issues with sound and wifi that were widely reported on this board (vs. 18.04 or earlier, see http://www.minisforum.com/showthread.php?tid=201 ). 
+
+Note that the supplier has distributions that might work out of the box, but as of this writing (Oct 2018) they appeared to be a work in progress so I decided to use the standard distros, and fix what I needed directly.  This should be more compatible with updates as well.
+
+It's worth noting that you can do the development in Hyper-V as I described for the Pi, though you can also actually do some development right on the mini-PC, especially if you have more memory (at the time I bought it, they were coming with Windows 10, and I think it outgrew 2gb systems, so they were much cheaper than 4gb systems).  You need at least 32gb; you can use the SD expansion available in most variants of the Z83 though you have to work out what to put there.
+
+One more hardware note: I had to boot with HDMI for a standard, HD sized monitor.  When I tried a larger monitor I got no video.  I think this particular hardware is limited to what resolution(s) it will support.  I understand VGA will work with any monitor but did not try it.
+
+Note that in the below, the scripts can be copied and pasted as you go, but there are some replacemens you should do first.  The simple way is to copy this entire script and then replace as follows: 
+
+    MYACCT = your unix account (and in the CIFS section the file server account)
+    MYDOMAIN.COM = your local DNS domain (if applicable, or use IP addresses) 
+    MYFILESERVER = the server name portion of the CIFS server
+    MYDISKDRIVE = the drive share name of your CIFS share 
+    MYSSID = Wifi SSID to auto-connect to
+    MYWIFIPASSWORD = password to the above SSID 
+
+**Configure USB drive to boot**
+
+- Download Ubuntu AMD 64 bit (they recommend 32 bit for 2G but I used 64) ([general download page]( http://releases.ubuntu.com/18.10/) )
+
+- Copy the ISO file to a formatted USB stick.  I used Win32Disk Manager ([Win32 Disk Imager download page](https://sourceforge.net/projects/win32diskimager/) )
+
+- You will want a keyboard plugged in to get started (the touchscreen makes for a decent mouse though you might prefer a real one) notably if you need bios changes, or to do the initial install. 
+
+- Put the USB Drive in the PC and boot from the USB.  This requires you hit F7 at a particularly lucky moment, so keep trying until you can manage to hit it. After a few times, I set mine to boot first from USB to make future installs easier.  Note that you also need to play around with the hard disk boot priorities, it seems to want (post install) the Ubuntu option not the EFI option first, and once in a great while it seems to randomly change back.  You cannot do the bios changes with a touch screen, you need a real keyboard.
+
+- Start the install, I used Minimal Installation, Download updates and 3rd party software, erase disk, Install without LVM (you may want it if you think you might change configurations), no encryption of disk.
+
+- Change the hard disk boot order if it goes into a boot loop when done (I found it helps to alternate with escape though I do not know why).
+
+**Ubuntu Configuration**
+
+- After first boot, you can open a terminal window and use:
+
+        ip addr   # note address
+        sudo apt install ssh 
+
+- This assumes you have a wired Ethernet plugged in, which I recommend as the wifi probably does not work at this point.  Pick up the ip address here so you can ssh to it. 
+
+- At this point you can do the rest of the configuration from ssh from a real computer if you prefer, or continue from the touchscreen and/or a keyboard plugged in.
+
+- If you may need the on-screen keyboard; log in to wayland (must be wayland) and you can swipe up from the bottom.  The login choice is the small gear under the login prompt.
+
+- Get to a shell prompt and run the following (you should not try to copy/paste the entire thing as some may prompt and will screw up the paste-in):
+
+        sudo apt update 
+        sudo apt dist-upgrade
+        sudo reboot now
+
+- There were a lot of issues in 18.04 (NOT the 18.10 I am using) with sound on this card. I use only the headphone jack, not HDMI. One fix for issues was to blacklist snd_hdmi_lpe_audio  in /etc/modprobe.d/blacklist_snd_hdmo_lpe_audio.conf.  But hopefully it will just work in 18.10 and forward.  So take a break now, plug in a headphone or speakers, and use the Sound, Output to send a test to left and right speakers.  Make sure they are separate (one error was for them to come out as a mix in mono). 
+
+- Because I stashed some needed files in the project, let's pull down the project now but not yet build it.
+
+        cd ~
+        sudo apt install git
+        git clone https://github.com/Linwood-F/MusicalPi.git
+
+- To get Wifi working you need a file that I found referred to in this thread http://www.minisforum.com/showthread.php?tid=125 but since that might disappear, I put it in git. 
+
+        sudo cp ~/MusicalPi/brcmfmac43455-sdio.txt /lib/firmware/brcm/
+        sudo apt install git bcmwl-kernel-source
+        sudo sed -i 's!blacklist brcmfmac!#blacklist brcmfmac!g' /etc/modprobe.d/blacklist-bcm43.conf
+
+- It's not completely clear but this blob may be useful, at least it makes errors go away if loaded, but it does not seem to actually make anything function differently, but it gets rid of an error.  As above I stashed it in my git in case you need it, the original source was https://github.com/armbian/firmware.git
+
+        cd ~
+        sudo cp ~/MusicalPi/brcmfmac43455-sdio.clm_blob /lib/firmware/brcm/
+        sudo modprobe brcmfmac
+        ip link
+
+- You should see wlan0 now, pick up its mac address, and edit the above file (/lib/firmware/brcm/brcmfmac43455-sdio.txt) and change the mac address embedded to the actual address.  Don't reboot yet, there are still issues.  
+
+- Change from network manager to netplan and hardcode the IP addresses (you do not HAVE to do this, but it makes management easier).  To do so: 
+
+        sudo nano /etc/netplan/50-my-netplan.yaml
+        network:
+          version: 2
+          renderer: networkd
+          ethernets:
+            enp1s0:
+              dhcp4: true
+              dhcp6: true
+          wifis:
+            wlan0:
+              dhcp4: yes
+              dhcp6: yes
+              access-points:
+                "MYSSID":
+                  password: "MYWIFIPASSWORD"
+
+        sudo mv /etc/netplan/01-network-manager-all.yaml /etc/netplan/01-network-manager-all.yaml.save
+
+- Sometimes a reboot sets a soft block on the wifi, at least it did for me.  You can see it with just the command rkfill. Create the following file so it will get cleared each reboot. 
+
+        sudo nano /etc/crontab
+
+- Add a line at the end and exit: 
+
+        @reboot root /home/MYACCT/onReboot > /home/MYACCT/onReboot.log
+
+- then 
+
+        cp ~/MusicalPi/onReboot ~/
+        sudo sed -i 's!INSTALLACCOUNT!MYACCT!g ' ~/onReboot
+        chmod +x onReboot
+
+- Put a reservation in your DHCP server if desired.  You could also change the above to hard code the IP address in addition to the SSID/password.  Obviously you could choose wired over wifi if needed (I wanted less wires coming from the piano).
+
+- I found it necessary to turn the wifi "on" switch in the settings to get the system to boot properly sometimes. Being off sets "soft blocked" which you can un-set, but it still appears to need help on boot to get up and get an IP.
+
+- OK, now let's see if the configuration works.  Try this.  NOTE: This may log you out via SSH, you might want to do it from a console terminal session.
+
+        sudo netplan --debug try
+
+- See if it appears to work, if you get syntax errors fix the netplan file above until this works properly.  It probably will NOT work right for the wifi (it will likely not pull an address).  I found it needs not just a reboot but a power cycle at this point, so shut down, power off, wait a few seconds, and reboot.  Also, the above command may log you off (you should be able to just reconnect). 
+
+- After the reboot see if the network comes back up properly with both wired (if still connected - probably best) and wifi.  If not, try removing the kernel source and redoing that second again, and try another power off reboot.
+
+- The following commands generally update the lock screen, etc. : 
+
+        nano dodbus  # add the following lines
+        #!/usr/bin/env bash
+        gsettings set org.gnome.nautilus.desktop trash-icon-visible false
+        gsettings set org.gnome.desktop.screensaver lock-enabled false
+        gsettings set org.gnome.settings-daemon.plugins.power sleep-inactive-ac-type 'nothing'
+        gsettings set org.gnome.desktop.screensaver idle-activation-enabled false
+        gsettings set org.gnome.desktop.session idle-delay 1800
+
+        chmod +x dodbus
+        # from the touch screen (terminal or run from the file browser)
+        ./dodbus    
+
+- Let's start installing prerequisites.
+
+        sudo apt install cifs-utils qt5-default git cmake libfreetype6-dev libfontconfig1-dev libjpeg-turbo8-dev libopenjp2-7-dev libpoppler-qt5-dev libasound2-dev qtcreator libpoppler-qt5-dev
+
+**Configure Calibre share**
+
+- If you have Caibre on a windows system, set up a share for it.  This example points to a drive, and then lets the path be defined in the program; you could put to the explicit folder with Calibre in this as well, just adjust the code as appropriate for the path name.  This is not a terribly secure way to put in the password, but you can use other techniques if needed: 
+
+        sudo mkdir -p /mnt/MYFILESERVER/MYDISKDRIVE   
+        sudo nano  /etc/fstab      # and add the line:   
+        //MYFILESERVER.MYDOMAIN.COM/MYDISKDRIVE  /mnt/MYFILESERVER/MYDISKDRIVE cifs   vers=3.0,username=MYACCT,password=Dropzone1,iocharset=utf8,uid=MYACCT,gid=MYACCT,nobrl 0 0
+
+- See if it works
+
+        sudo mount -a   # check for errors   
+
+- The "nobrl" (No Byte Range Locking) is required for write access to the database. It is worth noting that concurrent write access to a SQLite database on a share is not recommended, and using the write feature may introduce a corruption risk to the shared database, especially if you update Calibre at the same instant MusicalPi updates it.  MusicalPi reduces that risk by holding the database open only for the instant it needs to write. 
+
+**Pull down software and build**
+
+- You will need MidiFile, which is a project at Github at craigsapp/midifile, but I made some slight changes, so unless it has been updated, use my fork and branch as follows. The change is addition of two more logical functions for determining midi item types:
+
+        # if in root exit out to unprivileged mode
+        cd ~
+        git clone https://github.com/Linwood-F/midifile.git
+        cd midifile
+        git checkout addKeyTimeSignatures
+        make library -j4 
+
+- If you are using a development system, you may want to copy software from there to this system.  If not, you can just clone the git repository to this system and build directly.  Or if you fork my release, you can clone that.  We pulled this down earlier, so let's build: 
+
+        cd ~/MusicalPi
+        qmake
+        make -j4
+
+**In your Calibre library:**
+
+- Put in PDF's that are music
+
+- When scanning PDF's, crop TIGHT around the music to provide the largest image on screen
+
+- Tag each PDF that is musing with the tag "Music" (you can change this if desired in the constants)
+
+**Try It**
+
+- Now if you run the project you should see your library appear and be able to display music.  You should run it the first times from terminal (e.g. open terminal, then ./MusicalPi/MusicalPi) as the debug info will appear in this window, and any problems may be more readily apparent. 
+
+- Note that most settings are not in piconstants.h but in the settings file, which has defaults contained in the oursettings.cpp file.  However, rather than changing them there, just run the program (let it fail on the library -- hopefully it will at least run), and go into settings and correct paths, midi ports, etc.  Midi port only matters if you have an external midi keyboard.
+
+**RhythmBox and Pianodisc music** 
+
+Here begins a long story I will just skip, of trying to get this computer to take the place of the Apple Airport Express that comes with every Pianodisc system. Instead just some solutions. I decided we wanted to move our Pianodisc music library (over 1000 songs of piano or piano + accompaniment) onto the new MusicalPi system, so one could play not only Midi from there, but also the purpose-arranged Pianodisc music.  That music is audio, not midi, and no converter (other than their hardware) could be found for changing to Midi.  Plus many tracks have accompaniment, e.g. orchestra, and that requires audio. The Pianodisc standard is iTunes, through Airplay.
+
+I experimented with various iTunes look-alike, but Apples encryption made actually using the Airplay problematic, so I shifted to using the Pi's output itself, and playing directly there. Doing that offered several alternatives, like Rhythmbox (in the distro), Audacious, etc.  I settled on the relatively straightforward path of Rhythmbox. 
+
+    sudo apt-get install shairport-sync rhythmbox
+
+    sudo nano /etc/shairport-sync.conf 
+
+In the general section, put a name for your system: 
+
+        name = "MusicalPi Pianodisc";
+
+I put the rhythmbox library and playlists on my share (the shortcut below demonstrates).
+
+If using Rhythmbox for Pianodisc music, where one channel is encoded midi and one is audio, you can use the balance to change the relative loudness of the piano and the included audio.
+
+**Setup Desktop and to start automatically**
+
+Create the desktop entries for Musical Pi:  
+
+    mkdir -p ~/.local/share/applications
+    mkdir -p ~/.config/autostart
+    nano ~/.local/share/applications/startMusicalPi.desktop    # create file and add lines as follows
+    [Desktop Entry]
+    Type=Application
+    Path=/home/MYACCT/MusicalPi
+    Exec=/home/MYACCT/MusicalPi/MusicalPi
+    X-MATE-Autostart-enabled=true
+    Name=MusicalPi
+    Comment=Sheet Music Reader
+    Icon=/home/MYACCT/MusicalPi/MusicalPi.gif
+    Categories=Utility
+
+This should put the program as an application (we'll autostart in a minute). 
+
+If you are using a player system, like my pianodisc, you may find you want to run Rhythmbox (or some other music player) as well.  I wanted the library off on the share, not on the Pi itself where it can be lost. I did that by: 
+
+    nano ~/.local/share/applications/startRhythmbox.desktop    
+
+    [Desktop Entry]
+    Type=Application
+    Path=/mnt/MYFILESERVER/MYDISKDRIVE/rhythmbox_library
+    Exec=/usr/bin/rhythmbox --rhythmdb-file /mnt/MYFILESERVER/MYDISKDRIVE/rhythmbox_library/rhythmdb.xml --playlists-file /mnt/MYFILESERVER/MYDISKDRIVE/rhythmbox_library/playlists.xml
+    Name=Rhythmbox
+    Comment=Pianodisk Player
+    Icon=/home/MYACCT/MusicalPi/rhythmbox.png
+    Categories=Utility
+
+The above put the items in as applications, now set as executable, and auto-start. 
+
+    chmod +x  ~/.local/share/applications/startMusicalPi.desktop
+    chmod +x  ~/.local/share/applications/startRhythmbox.desktop
+    ln ~/.local/share/applications/startMusicalPi.desktop  ~/.config/autostart/MusicalPi.desktop
+
+If you want them on the desktop do this (you probably do NOT as you have them on the dock bar below, and on the desktop it takes a double-tap):  
+
+    ln ~/.local/share/applications/startMusicalPi.desktop ~/Desktop/startMusicalPi.desktop  
+    ln ~/.local/share/applications/startRhythmbox.desktop ~/Desktop/startRhythmbox.desktop  
+
+You can put them (and only them) in favorites on the dock bar by: 
+
+    gsettings set org.gnome.shell favorite-apps "['org.gnome.Nautilus.desktop', 'startRhythmbox.desktop',  'startMusicalPi.desktop', 'org.gnome.Terminal.desktop', 'gnome-control-center.desktop']"
+
+**Set Auto-Login**
+
+If you did not during setup, you may want to set auto-login so it is just ready and waiting at all times.
+
+    sudo nano /etc/gdm3/custom.conf
+
+Uncomment and set lines as:
+
+    AutomaticLoginEnable = true
+    AutomaticLogin = MYACCT
+
+Then 
+
+    sudo nano /var/lib/AccountsService/users/MYACCT
+
+Make sure that "XSession=ubuntu-wayland"
+
+**Clean up**
+
+    sudo apt autoremove
+
+**Reboot and try it**
+
+Initially I found this was necessary to suppress MANY error messages, reportedly due to PHP installing an SNMP module but not installing SNMP (presumably you may be able to remove PHP but I think it might be there for a reason). 
+
+    sudo apt-get install snmp
+
+You may want to remove the Ethernet if you plan to count on wifi for a final test.
+Hopefully it will start and run, and see the library.
+In Rhythmbox I'd recommend going into Plugins and turning off the alternate toolbar to put the volume on the rhythmbox screen.
+
+**Other info** 
+
+Review this (https://www.leferguson.com/musicalpi-piano-sheet-music-display-qt-version-runs/) for some running tips.
+
+This (as of this writing unanswered) question relates to the difficulty of using the touchscreen and a workaround with Wayland (https://unix.stackexchange.com/questions/476576/disable-device-removed-from-touchscreen-hid-on-ubuntu-18-10) 
+
