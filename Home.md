@@ -2,7 +2,7 @@ I do the development of the project on a HyperV Guest for performance reasons, a
 
 [Installation instructions for Development environment on Ubuntu on Hyper-V Guest](https://github.com/Linwood-F/MusicalPi/wiki/Setup-of-Ubuntu-Development-Environment-on-HyperV-Guest)
 
-[Setup Instructions for Raspberry Pi (Old version - obsolete)](https://github.com/Linwood-F/MusicalPi/wiki/Raspberry-Pi-Setup-and-Install)
+[Setup Instructions for Raspberry Pi (Old version - obsolete)](https://github.com/Linwood-F/MusicalPi/wiki/Raspberry-Pi-Setup-and-Install-(old-version))
 
 [Setup Instructions for Z83 Intel Linux](https://github.com/Linwood-F/MusicalPi/wiki/Intel-Z83-mini-PC-setup-(still-MusicalPi))
 
