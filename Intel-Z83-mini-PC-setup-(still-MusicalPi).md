@@ -288,3 +288,18 @@ Review this (https://www.leferguson.com/musicalpi-piano-sheet-music-display-qt-v
 
 This (as of this writing unanswered) question relates to the difficulty of using the touchscreen and a workaround with Wayland (https://unix.stackexchange.com/questions/476576/disable-device-removed-from-touchscreen-hid-on-ubuntu-18-10) 
 
+I later started having wifi issues after I switched to wireless, and upgraded to 19.10 and they persisted.  I found that I was getting errors from wpa_supplicant about two processes running.  I ended up going back to wired.  I suspect that networkmanager is still running, so I disabled it as follows: 
+
+    sudo systemctl stop NetworkManager.service
+    sudo systemctl disable NetworkManager.service
+
+    sudo systemctl stop NetworkManager-wait-online.service
+    sudo systemctl disable NetworkManager-wait-online.service
+
+    sudo systemctl stop NetworkManager-dispatcher.service
+    sudo systemctl disable NetworkManager-dispatcher.service
+
+    sudo systemctl stop network-manager.service
+    sudo systemctl disable network-manager.service
+
+That didn't fix my wifi issues but did cause it to stop giving the supplicant duplication errors. 
