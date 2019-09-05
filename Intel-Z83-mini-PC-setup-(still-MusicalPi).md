@@ -302,4 +302,11 @@ I later started having wifi issues after I switched to wireless, and upgraded to
     sudo systemctl stop network-manager.service
     sudo systemctl disable network-manager.service
 
-That didn't fix my wifi issues but did cause it to stop giving the supplicant duplication errors. 
+That didn't fix my wifi issues but did cause it to stop giving the supplicant duplication errors, and actually the errors were worse, but that allowed me to track down that it was power management which seems difficult to turn off: 
+
+    sudo nano /etc/rc.local
+        iwconfig wlan0 power off   ### this line added
+        exit 0
+
+This enables power management on each boot (systemd appeared, at least in my install, to automatically call rc.local (you can check here: sudo systemctl edit --full rc-local ) 
+
