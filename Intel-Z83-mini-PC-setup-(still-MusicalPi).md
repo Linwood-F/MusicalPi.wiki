@@ -2,7 +2,7 @@ These are the steps I used for my Mini PC setup, based on the Z83 (min was speci
 
 I use Dell Touchscreen (S2240T) hooked up via HDMI and USB and a bluetooth pedal for page turns. The Piano I used has a midi player built in (it is a PianoDisc system), and the program can (optionally) support one via ALSA and a USB Midi port. I also used the media capabilities in Linux for playing Pianodisc music (which is audio-encoded midi, for which they have a large collection). 
 
-I had previously used Ubuntu Mate, but with 18.04 and 18.10 the OnBoard keyboard is totally broken (https://bugs.launchpad.net/ubuntu-mate/+bug/1792787), so I switched to Ubuntu (plain) and its pretty limited keyboard, which while VERY limited at least works.
+I had previously used Ubuntu Mate, but with 18.04 and 18.10 the OnBoard keyboard is totally broken (https://bugs.launchpad.net/ubuntu-mate/+bug/1792787), so I switched to Ubuntu (plain) and its pretty limited keyboard, which while VERY limited at least works.  Update: The bug appears moved to gnome, but last I looked still not addressed (https://gitlab.gnome.org/GNOME/gtk/issues/945). 
 
 I also found that 18.10 fixed some issues with sound and wifi that were widely reported on this board (vs. 18.04 or earlier, see http://www.minisforum.com/showthread.php?tid=201 ). 
 
