@@ -20,6 +20,7 @@ Note that in the below, the scripts can be copied and pasted as you go, but ther
     MYDISKDRIVE = the drive share name of your CIFS share 
     MYSSID = Wifi SSID to auto-connect to
     MYWIFIPASSWORD = password to the above SSID 
+    MYSMBPASSWORD = password for file share
 
 **Configure USB drive to boot**
 
@@ -147,7 +148,7 @@ Note that in the below, the scripts can be copied and pasted as you go, but ther
 
         sudo mkdir -p /mnt/MYFILESERVER/MYDISKDRIVE   
         sudo nano  /etc/fstab      # and add the line:   
-        //MYFILESERVER.MYDOMAIN.COM/MYDISKDRIVE  /mnt/MYFILESERVER/MYDISKDRIVE cifs   vers=3.0,username=MYACCT,password=Dropzone1,iocharset=utf8,uid=MYACCT,gid=MYACCT,nobrl 0 0
+        //MYFILESERVER.MYDOMAIN.COM/MYDISKDRIVE  /mnt/MYFILESERVER/MYDISKDRIVE cifs   vers=3.0,username=MYACCT,password=MYSMBPASSWORD,iocharset=utf8,uid=MYACCT,gid=MYACCT,nobrl 0 0
 
 - See if it works
 
@@ -236,20 +237,31 @@ If you are using a player system, like my pianodisc, you may find you want to ru
     Icon=/home/MYACCT/MusicalPi/rhythmbox.png
     Categories=Utility
 
+If you want VLC running (and in particular you might want it with a telnet interface for remote control), you can do it by: 
+
+    nano ~/.local/share/applications/startVLC.desktop    
+
+    [Desktop Entry]
+    Type=Application
+    Exec=/usr/bin/vlc -I telnet --telnet-password MYSMBPASSWORD
+    Name=VLC-with-Telnet
+    Comment=Remote Capable VPC
+    Categories=Utility
+
+This uses the same password as for SMB but it could be different.
+
 The above put the items in as applications, now set as executable, and auto-start. 
 
     chmod +x  ~/.local/share/applications/startMusicalPi.desktop
     chmod +x  ~/.local/share/applications/startRhythmbox.desktop
+    chmod +x  ~/.local/share/applications/startVLC.desktop
+    chmod +x  ~/.local/share/applications/startVLCremote.desktop
     ln ~/.local/share/applications/startMusicalPi.desktop  ~/.config/autostart/MusicalPi.desktop
-
-If you want them on the desktop do this (you probably do NOT as you have them on the dock bar below, and on the desktop it takes a double-tap):  
-
-    ln ~/.local/share/applications/startMusicalPi.desktop ~/Desktop/startMusicalPi.desktop  
-    ln ~/.local/share/applications/startRhythmbox.desktop ~/Desktop/startRhythmbox.desktop  
+    ln ~/.local/share/applications/startVLC.desktop        ~/.config/autostart/VLC.desktop
 
 You can put them (and only them) in favorites on the dock bar by: 
 
-    gsettings set org.gnome.shell favorite-apps "['org.gnome.Nautilus.desktop', 'startRhythmbox.desktop',  'startMusicalPi.desktop', 'org.gnome.Terminal.desktop', 'gnome-control-center.desktop']"
+    gsettings set org.gnome.shell favorite-apps "['org.gnome.Nautilus.desktop', 'startRhythmbox.desktop',  'startMusicalPi.desktop', 'startVLC.desktop', 'org.gnome.Terminal.desktop', 'gnome-control-center.desktop']"
 
 **Set Auto-Login**
 
