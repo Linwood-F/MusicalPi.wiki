@@ -243,10 +243,12 @@ If you want VLC running (and in particular you might want it with a telnet inter
 
     [Desktop Entry]
     Type=Application
-    Exec=/usr/bin/vlc -I telnet --telnet-password MYSMBPASSWORD
-    Name=VLC-with-Telnet
-    Comment=Remote Capable VPC
+    Path=/home/ferguson
+    Exec=/usr/bin/vlc --intf qt --extraintf telnet --telnet-password MYSMBPASSWORD --telnet-port 4212 --play-and-stop     $
+    Name=VLC with telnet
+    Comment=VLC run for local desktop use and telnet control
     Categories=Utility
+    Icon=/usr/share/icons/hicolor/48x48/apps/vlc.png
 
 This uses the same password as for SMB but it could be different.
 
@@ -255,7 +257,6 @@ The above put the items in as applications, now set as executable, and auto-star
     chmod +x  ~/.local/share/applications/startMusicalPi.desktop
     chmod +x  ~/.local/share/applications/startRhythmbox.desktop
     chmod +x  ~/.local/share/applications/startVLC.desktop
-    chmod +x  ~/.local/share/applications/startVLCremote.desktop
     ln ~/.local/share/applications/startMusicalPi.desktop  ~/.config/autostart/MusicalPi.desktop
     ln ~/.local/share/applications/startVLC.desktop        ~/.config/autostart/VLC.desktop
 
@@ -322,3 +323,18 @@ That didn't fix my wifi issues but did cause it to stop giving the supplicant du
 
 This enables power management on each boot (systemd appeared, at least in my install, to automatically call rc.local (you can check here: sudo systemctl edit --full rc-local ) 
 
+**Home Assistant and Remote Control**
+
+In late 2019 I decided to redo some of this to get remote control of the playback from the pianodisc library, notably from Home Assistant, which I had been using for automation. This turned out to be surprisingly difficult. My goal was to have a media library somewhere, and be able to play it from a decent UI on the piano, but also to play items from it from something Home Assistant could control. And Rhythmbox did not look controllable, at least not with anything out of the box. 
+
+I went through a number of attempts - mopidy had an awful user interface, and did not seem to bring much to the party, though it did have a renderer that I could access.  I tried setting up the attached linux box as itself a renderer with gmediarender without success -- it would just hang.  I then tried the source version (gmrender-resurrect) which was a bit later, and it worked fine so long as I was running it manually, I could not get it working as a server (pulse audio issues).  I did get to work, but decided it did not really solve my problem, as it was not itself a client.  I could probably have made it work, somehow extracting info from Rhythmbox, building static lists in Home Assistant, but I would still be using Rhythmbox also.  See, I wanted a media library that I could incorporate regular music into as well, for use on other speakers but with Home Assistant.
+
+Clementine -- it had a Home Assistant control but... astoundingly... it could not play tracks.  Why someone thought a remote control that ONLY could do volume, etc. was useful, but no track selection, boggles my mind.
+
+Plex - I spent a lot of time on plex, and besides being incredibly aggressive at wanting me to set up an account, it just did not solve my problems.  I could play music locally from it, with a 3rd party player, but I could not seem to remote control that player.  And you cannot (as best I can tell) tell the server to play music on its own. Pass.
+
+I finally ended up with goold ole VLC, and MediaMonkey (beta 5.0). I had been using MediaMonkey for a while for regular audio tracks, and thought I could finagle it to solve this problem.  Ideally I would use their server, and a MM linux client, and have remote control...  yeah, they are FAR from that.  But, I can run MM5 on a HyperV server I have, let it be a permanently-in-place server (sadly running in a disconnected console session), and then let VLC be a DLNA browser and client.  VLC also provides for telnet remote control that Home Assistant supports. It's painful, but it works.
+
+And later, if they get the server version running - great.  I'll be even closer.  And maybe I can get them (or decide to do it myself) allow a remote control connection from Home Assistant.
+
+Anyway, the above has been modified a bit to include VLC in it, for that reason.
