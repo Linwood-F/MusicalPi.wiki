@@ -338,3 +338,24 @@ I finally ended up with goold ole VLC, and MediaMonkey (beta 5.0). I had been us
 And later, if they get the server version running - great.  I'll be even closer.  And maybe I can get them (or decide to do it myself) allow a remote control connection from Home Assistant.
 
 Anyway, the above has been modified a bit to include VLC in it, for that reason.
+
+Along those lines, it is convenient at times for the piano to be a DLNA server also, so I can play to it directly.  I found this works: 
+
+    cd ~  # be sure in non-priv
+    sudo apt install git build-essential autoconf automake libtool pkg-config libupnp-dev libgstreamer1.0-dev gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav
+    git clone https://github.com/hzeller/gmrender-resurrect.git
+    cd gmrender-resurrect
+    ./autogen.sh
+    ./configure
+    make
+    sudo nano /etc/profile.d/run_gmrender-resurrect
+
+In that file put this line (adjust the name after the -f to be your favorite speaker name): 
+
+    ./src/gmediarender -f "notesRender" --gstout-initial-volume-db -20 --logfile=/tmp/gmrender-resurrect.log >> /tmp/gmrender-resurrect.log 2>&1
+
+Then set it executable: 
+
+    sudo chmod +x /etc/profile.d/run_gmrender-resurrect
+
+I found running this as a service, or even a deamon, to be problematic.  It needs to be running under the ID of the logged in user, and seemed most stable to just run it directly on login (which that location does). 
