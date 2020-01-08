@@ -348,14 +348,20 @@ Along those lines, it is convenient at times for the piano to be a DLNA server a
     ./autogen.sh
     ./configure
     make
-    sudo nano /etc/profile.d/run_gmrender-resurrect
 
-In that file put this line (adjust the name after the -f to be your favorite speaker name): 
+So it will run automatically on GUI login: 
 
-    ./src/gmediarender -f "notesRender" --gstout-initial-volume-db -20 --logfile=/tmp/gmrender-resurrect.log >> /tmp/gmrender-resurrect.log 2>&1
+    nano ~/.local/share/applications/startRender.desktop    
 
-Then set it executable: 
+    [Desktop Entry]
+    Type=Application
+    Path=/home/ferguson/gmrender-resurrect/src/
+    Exec=/home/ferguson/gmrender-resurrect/src/gmediarender -f "notesRender" --gstout-initial-volume-db -20 --logfile=/tmp/gmrender-resurrect.log >> /tmp/gmrender-resurrect.log 2>&1 
+    Name=GMediaRender
+    Comment=Run background renderer (DLNA server)
+    Categories=Utility
 
-    sudo chmod +x /etc/profile.d/run_gmrender-resurrect
+    chmod +x  ~/.local/share/applications/startRender.desktop
+    ln ~/.local/share/applications/startRender.desktop  ~/.config/autostart/startRender.desktop
 
 I found running this as a service, or even a deamon, to be problematic.  It needs to be running under the ID of the logged in user, and seemed most stable to just run it directly on login (which that location does). 
