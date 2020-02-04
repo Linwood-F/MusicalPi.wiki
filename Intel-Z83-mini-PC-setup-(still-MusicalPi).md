@@ -1,5 +1,5 @@
 These are the steps I used for my Mini PC setup, based on the Z83 (min was specifically one from "jack'shop" on Amazon, 2G X5-Z8350 for $99, which really seems associated with minisforum as a brand). I believe it to be fairly typical of Z83 systems though the accompanying sound and wifi chips may vary.  
-
+    
 I use Dell Touchscreen (S2240T) hooked up via HDMI and USB and a bluetooth pedal for page turns. The Piano I used has a midi player built in (it is a PianoDisc system), and the program can (optionally) support one via ALSA and a USB Midi port. I also used the media capabilities in Linux for playing Pianodisc music (which is audio-encoded midi, for which they have a large collection). 
 
 I had previously used Ubuntu Mate, but with 18.04 and 18.10 the OnBoard keyboard is totally broken (https://bugs.launchpad.net/ubuntu-mate/+bug/1792787), so I switched to Ubuntu (plain) and its pretty limited keyboard, which while VERY limited at least works.  Update: The bug appears moved to gnome, but last I looked still not addressed (https://gitlab.gnome.org/GNOME/gtk/issues/945). 
@@ -187,23 +187,15 @@ Note that in the below, the scripts can be copied and pasted as you go, but ther
 
 - Note that most settings are not in piconstants.h but in the settings file, which has defaults contained in the oursettings.cpp file.  However, rather than changing them there, just run the program (let it fail on the library -- hopefully it will at least run), and go into settings and correct paths, midi ports, etc.  Midi port only matters if you have an external midi keyboard.
 
-**RhythmBox and Pianodisc music** 
+**Kodi and Pianodisc music** 
 
 Here begins a long story I will just skip, of trying to get this computer to take the place of the Apple Airport Express that comes with every Pianodisc system. Instead just some solutions. I decided we wanted to move our Pianodisc music library (over 1000 songs of piano or piano + accompaniment) onto the new MusicalPi system, so one could play not only Midi from there, but also the purpose-arranged Pianodisc music.  That music is audio, not midi, and no converter (other than their hardware) could be found for changing to Midi.  Plus many tracks have accompaniment, e.g. orchestra, and that requires audio. The Pianodisc standard is iTunes, through Airplay.
 
-I experimented with various iTunes look-alike, but Apples encryption made actually using the Airplay problematic, so I shifted to using the Pi's output itself, and playing directly there. Doing that offered several alternatives, like Rhythmbox (in the distro), Audacious, etc.  I settled on the relatively straightforward path of Rhythmbox. 
+I experimented with various iTunes look-alike, but Apples encryption made actually using the Airplay problematic, so I shifted to using the Pi's output itself, and playing directly there. Doing that offered several alternatives, like Rhythmbox (in the distro), Audacious, etc.  I settled on the relatively straightforward path of Rhythmbox at first, then later (as mentioned far below) ended up using Media Monkey as an organizer, and Kodi as a player. 
 
-    sudo apt-get install shairport-sync rhythmbox
+    apt install kodi sqlite3 libdbd-sqlite3-perl
 
-    sudo nano /etc/shairport-sync.conf 
-
-In the general section, put a name for your system: 
-
-        name = "MusicalPi Pianodisc";
-
-I put the rhythmbox library and playlists on my share (the shortcut below demonstrates).
-
-If using Rhythmbox for Pianodisc music, where one channel is encoded midi and one is audio, you can use the balance to change the relative loudness of the piano and the included audio.
+If using Kodi for Pianodisc music, where one channel is encoded midi and one is audio, you can use the balance to change the relative loudness of the piano and the included audio.
 
 **Setup Desktop and to start automatically**
 
@@ -224,45 +216,28 @@ Create the desktop entries for Musical Pi:
 
 This should put the program as an application (we'll autostart in a minute). 
 
-If you are using a player system, like my pianodisc, you may find you want to run Rhythmbox (or some other music player) as well.  I wanted the library off on the share, not on the Pi itself where it can be lost. I did that by: 
+I wanted a remote controllable media player and used Kodi, and wanted it to auto-start also: 
 
-    nano ~/.local/share/applications/startRhythmbox.desktop    
-
-    [Desktop Entry]
-    Type=Application
-    Path=/mnt/MYFILESERVER/MYDISKDRIVE/rhythmbox_library
-    Exec=/usr/bin/rhythmbox --rhythmdb-file /mnt/MYFILESERVER/MYDISKDRIVE/rhythmbox_library/rhythmdb.xml --playlists-file /mnt/MYFILESERVER/MYDISKDRIVE/rhythmbox_library/playlists.xml
-    Name=Rhythmbox
-    Comment=Pianodisk Player
-    Icon=/home/MYACCT/MusicalPi/rhythmbox.png
-    Categories=Utility
-
-If you want VLC running (and in particular you might want it with a telnet interface for remote control), you can do it by: 
-
-    nano ~/.local/share/applications/startVLC.desktop    
+    nano ~/.local/share/applications/startKodi.desktop
 
     [Desktop Entry]
     Type=Application
-    Path=/home/ferguson
-    Exec=/usr/bin/vlc --intf qt --extraintf telnet --telnet-password MYSMBPASSWORD --telnet-port 4212 --play-and-stop     $
-    Name=VLC with telnet
-    Comment=VLC run for local desktop use and telnet control
+    Exec=/usr/bin/kodi
+    Name=Kodi
+    Comment=Kodi Pianodisk Player
     Categories=Utility
-    Icon=/usr/share/icons/hicolor/48x48/apps/vlc.png
-
-This uses the same password as for SMB but it could be different.
+    Icon=/usr/share/icons/hicolor/48x48/apps/kodi.png
 
 The above put the items in as applications, now set as executable, and auto-start. 
 
     chmod +x  ~/.local/share/applications/startMusicalPi.desktop
-    chmod +x  ~/.local/share/applications/startRhythmbox.desktop
-    chmod +x  ~/.local/share/applications/startVLC.desktop
+    chmod +x  ~/.local/share/applications/startKodi.desktop
     ln ~/.local/share/applications/startMusicalPi.desktop  ~/.config/autostart/MusicalPi.desktop
-    ln ~/.local/share/applications/startVLC.desktop        ~/.config/autostart/VLC.desktop
+    ln ~/.local/share/applications/startKodi.desktop       ~/.config/autostart/Kodi.desktop
 
 You can put them (and only them) in favorites on the dock bar by: 
 
-    gsettings set org.gnome.shell favorite-apps "['org.gnome.Nautilus.desktop', 'startRhythmbox.desktop',  'startMusicalPi.desktop', 'startVLC.desktop', 'org.gnome.Terminal.desktop', 'gnome-control-center.desktop']"
+    gsettings set org.gnome.shell favorite-apps "['org.gnome.Nautilus.desktop', 'startMusicalPi.desktop', 'startKodi.desktop', 'org.gnome.Terminal.desktop', 'gnome-control-center.desktop']"
 
 **Set Auto-Login**
 
@@ -293,9 +268,88 @@ Initially I found this was necessary to suppress MANY error messages, reportedly
 
 You may want to remove the Ethernet if you plan to count on wifi for a final test.
 Hopefully it will start and run, and see the library.
-In Rhythmbox I'd recommend going into Plugins and turning off the alternate toolbar to put the volume on the rhythmbox screen.
 
+If using Kodi, I also suggest: 
+
+    - Skin - use the estouch (touch mode) 
+    - Zero config off
+    - Control via HTTP 8080 username kodi password kodi (or as you prefer) 
+    - Screensaver: none
+    - Add the pianodisc music share
+    - System, Display mode = windowed
+    - Hit search under music, load the global search addin
+    - Under the skin, remove everything but music
+    - Media, set to scan library on startup 
+    
 **Other info** 
+
+I used the following program to build playlists (which then also builds scripts for Home Assistant): 
+
+    #!/usr/bin/perl -w
+    
+    use strict;
+    use warnings;
+    use Data::Dumper;
+    #use File::Basename;
+    use DBI;
+    #use lib dirname($0);
+    
+    my $playlistPath = "/home/ferguson/.kodi/userdata/playlists/music/";
+    my $mm5Path = "/mnt/lef/t/MediaMonkey 5/portable/MM5.db";
+    my $pdPath = '\\mnt\\lef\\t\\';
+    my $dbh = DBI->connect('dbi:SQLite:dbname='.$mm5Path,'','',{AutoCommit=>1,RaiseError=>1,PrintError=>0});
+    
+    # Get rid of existing playlists (all!)
+    
+    my $errors;
+    while ($_ = glob($playlistPath . "*" ) )
+    {
+       next if -d $_;
+       unlink($_)  or ++$errors, warn("Can't remove $_: $!");
+    }
+    exit(1) if $errors;
+    
+    # Get a list of playlists
+    
+    my $stmt1 = qq(select IDPlaylist,replace(pl.PlaylistName," ","_")  from Playlists pl where PlaylistName like 'Pianodisc%');
+    my $sth1 = $dbh->prepare( $stmt1 );
+    my $rv1 = $sth1->execute() or die $DBI::errstr;
+    
+    while(my @row1 = $sth1->fetchrow_array())
+      {
+        my $alias = $row1[1];           # Call it "Piano" not "Pianodisc"  in Home Assistant for the activate command
+        $alias =~ s/Pianodisc/Piano/g;
+        $alias =~ s/_/ /g;
+    
+        print "play_". lc  $row1[1] . ":\n";
+        print "  alias: " . $alias . "\n";
+        print "  sequence:\n";
+        print "  - data:\n";
+        print "      method: Player.Open\n";
+        print "      entity_id: media_player.notes\n";
+        print "      item: { file:  \"special://profile/playlists/music/" . $row1[1] . ".m3u\"}\n";
+        print "    service: kodi.call_method\n\n";
+    
+        # Dump into the playlist all the titles
+    
+        my $filename = $playlistPath  . $row1[1] . ".m3u";
+        open (my $fh, ">", $filename) or die "Could not open file $filename due to $!";
+        my $stmt2 = "select replace(replace(s.SongPath,':\\',\"$pdPath\"),'\\','/')  " .
+                    "from Playlists pl " .
+                    "inner join PlaylistSongs ps on ps.IDPlaylist = pl.IDPlaylist  " .
+                    "inner join Songs s on s.ID=ps.IDSong  " .
+                    "where pl.IDPlaylist =  " . $row1[0] . " " .
+                    "order by ps.SongOrder";
+        my $sth2 = $dbh->prepare( $stmt2 );
+        my $rv2 = $sth2->execute() or die $DBI::errstr;
+        while(my @row2 = $sth2->fetchrow_array())
+        {
+          print $fh $row2[0]. "\n";
+        }
+        close $fh;
+      }
+    
+    $dbh->disconnect();
 
 Review this (https://www.leferguson.com/musicalpi-piano-sheet-music-display-qt-version-runs/) for some running tips.
 
@@ -333,11 +387,9 @@ Clementine -- it had a Home Assistant control but... astoundingly... it could no
 
 Plex - I spent a lot of time on plex, and besides being incredibly aggressive at wanting me to set up an account, it just did not solve my problems.  I could play music locally from it, with a 3rd party player, but I could not seem to remote control that player.  And you cannot (as best I can tell) tell the server to play music on its own. Pass.
 
-I finally ended up with goold ole VLC, and MediaMonkey (beta 5.0). I had been using MediaMonkey for a while for regular audio tracks, and thought I could finagle it to solve this problem.  Ideally I would use their server, and a MM linux client, and have remote control...  yeah, they are FAR from that.  But, I can run MM5 on a HyperV server I have, let it be a permanently-in-place server (sadly running in a disconnected console session), and then let VLC be a DLNA browser and client.  VLC also provides for telnet remote control that Home Assistant supports. It's painful, but it works.
+I finally ended up with good ole Kodi, and MediaMonkey (beta 5.0). I had been using MediaMonkey for a while for regular audio tracks, and thought I could finagle it to solve this problem.  Ideally I would use their server, and a MM linux client, and have remote control...  yeah, they are FAR from that.  But, I can use MM5 to be an organizer, then with a bit of SQL magic and overlaying the library folders, let Kodi handle the pianodisc tracks and playing.
 
-And later, if they get the server version running - great.  I'll be even closer.  And maybe I can get them (or decide to do it myself) allow a remote control connection from Home Assistant.
-
-Anyway, the above has been modified a bit to include VLC in it, for that reason.
+Anyway, the above has been modified a bit to include Kodi in it, for that reason, and remove Rhythmbox.
 
 Along those lines, it is convenient at times for the piano to be a DLNA server also, so I can play to it directly.  I found this works: 
 
