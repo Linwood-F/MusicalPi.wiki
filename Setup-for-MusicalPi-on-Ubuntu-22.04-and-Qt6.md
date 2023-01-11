@@ -59,8 +59,6 @@ Note that in the below, the scripts can be copied and pasted as you go, but ther
 
 - Now edit the file **/etc/apt/sources.list** and change all the lines containing **# deb-sec** to remove the comment character, so they are active (this is needed to download some of the items below).  
 
-**** Needed?  - Fix it so we can get the latest python: sudo add-apt-repository ppa:deadsnakes/ppa
-
         sudo apt install -y git cifs-utils    # the latter needed of calibre is on a windows system (smb could be used also)   
         sudo apt install -y libasound2-dev  # needed for midi player ASLA sequencer 
         sudo apt install -y libfontconfig1-dev libfreetype6-dev libx11-dev libxext-dev libxfixes-dev libxi-dev 
@@ -68,9 +66,9 @@ Note that in the below, the scripts can be copied and pasted as you go, but ther
         sudo apt install -y libatspi2.0-dev libdbus-1-dev libxrender-dev libxcb1-dev libx11-xcb-dev libxcb-glx0-dev 
         sudo apt install -y libsqlite3-dev sqlite3 sqlite libsqlite0-dev  cifs-utils libegl1-mesa-dev
         sudo apt install -y cmake libjpeg-turbo8-dev libtiff5-dev 
-	sudo apt install -y libnss3-dev libboost-all-dev libcairo2-dev libqt6dbus6
-	sudo apt install -y libgirepository1.0-dev libgtk-3-dev libcurl4-openssl-dev  libopenjp2-7-dev liblcms2-dev
-	sudo apt autoremove 
+        sudo apt install -y libnss3-dev libboost-all-dev libcairo2-dev libqt6dbus6
+        sudo apt install -y libgirepository1.0-dev libgtk-3-dev libcurl4-openssl-dev  libopenjp2-7-dev liblcms2-dev
+        sudo apt autoremove 
 
 
 - Change from network manager to netplan and hardcode the IP addresses (you do not HAVE to do this, but it makes management easier).  To do so use something like this (use ip link to get the ethernet device).  
@@ -96,10 +94,10 @@ Note that in the below, the scripts can be copied and pasted as you go, but ther
 
 - The following commands update the lock screen, etc. : 
 
-        # Be sure you are not in root 
-        gsettings set org.gnome.desktop.screensaver lock-enabled false
-        gsettings set org.gnome.desktop.session idle-delay 1800
-        gsettings set org.gnome.settings-daemon.plugins.power sleep-inactive-ac-type 'nothing'
+    # Be sure you are not in root 
+    gsettings set org.gnome.desktop.screensaver lock-enabled false
+    gsettings set org.gnome.desktop.session idle-delay 1800
+    gsettings set org.gnome.settings-daemon.plugins.power sleep-inactive-ac-type 'nothing'
 
 - Do a reboot and make sure all this stuff works and it comes back up OK.
 
