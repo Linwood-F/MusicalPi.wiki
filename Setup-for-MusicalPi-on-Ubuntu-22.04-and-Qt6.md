@@ -1,4 +1,4 @@
-My Z83 system seemed increasingly slow (changing perspective I guess), and I decided it was time for a change. I purchased a Intel NUC11TNHV50L kit system, added some memory and nvme disk, and had FAR less trouble getting things working than with the knockoff Z83 system. On the other hand, five years or so later, Qt had changed quite a lot, and bringing the code up to date was more of a challange (rusty C++ skills did not help.
+My Z83 system seemed increasingly slow (changing perspective I guess), and I decided it was time for a change. I purchased a Intel NUC11TNHV50L kit system, added some memory and nvme disk, and had FAR less trouble getting things working than with the knockoff Z83 system. On the other hand, five years or so later, Qt had changed quite a lot, and bringing the code up to date was more of a challenge (rusty C++ skills did not help.
 
 This is what should be a working version for a similar system; it is pretty hardware neutral so long as it is a modern system that works with Ubuntu 22.04.  I used wayland but I do not think it matters if you choose x-org. 
    
