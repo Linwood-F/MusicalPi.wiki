@@ -98,7 +98,8 @@ network:
 
 sudo mv /etc/netplan/01-network-manager-all.yaml /etc/netplan/01-network-manager-all.yaml.save
  
-        sudo netplan apply   # check for errors, you might have to do it twice 
+sudo netplan apply   # check for errors, you might have to do it twice 
+```
 
 - The following commands update the lock screen, etc. : 
 
