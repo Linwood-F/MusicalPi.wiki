@@ -6,7 +6,7 @@ I do the development of the project on a HyperV Guest for performance reasons, a
 
 [Setup Instructions for Z83 Intel Linux](https://github.com/Linwood-F/MusicalPi/wiki/Intel-Z83-mini-PC-setup-(still-MusicalPi))
 
-[Setup Instructions for Ubuntu 22.40 and Qt6](https://github.com/Linwood-F/MusicalPi/wiki/Ubuntu-22.04-and-Qt6)
+[Setup for MusicalPi on Ubuntu 22.04 and Qt6](https://github.com/Linwood-F/Setup-for-MusicalPi-on-Ubuntu-22.04-and-Qt6)
 
 
 These are blog postings that describe the thought process and investigation that led to this project.
