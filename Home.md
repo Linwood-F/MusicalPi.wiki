@@ -1,6 +1,4 @@
-I do the development of the project on a HyperV Guest for performance reasons, and then copy it to the Pi and recompile there.  Instructions for both are here: 
-
-[Installation instructions for Development environment on Ubuntu on Hyper-V Guest](https://github.com/Linwood-F/MusicalPi/wiki/Setup-of-Ubuntu-Development-Environment-on-HyperV-Guest)
+These instructions are a trip through time.  The first are for a real rPi version, then a circa 2016 version for a flakey mini-computer, and finally for an Intel NUC with Ubuntu 22.04 in early 2023.  While I preserved the instructions for each, they are almost certainly no longer applicable as distros and such will have changed, only the last is likely to be viable. 
 
 [Setup Instructions for Raspberry Pi (Old version - obsolete)](https://github.com/Linwood-F/MusicalPi/wiki/Raspberry-Pi-Setup-and-Install-(old-version))
 
@@ -8,8 +6,7 @@ I do the development of the project on a HyperV Guest for performance reasons, a
 
 [Setup for MusicalPi on Ubuntu 22.04 and Qt6](https://github.com/Linwood-F/MusicalPi/wiki/Setup-for-MusicalPi-on-Ubuntu-22.04-and-Qt6)
 
-
-These are blog postings that describe the thought process and investigation that led to this project.
+These are blog postings that describe the thought process and investigation that led to this project (these are also quite historic, the latest probably in the 2017 range): 
 
 [First Thoughts](https://www.leferguson.com/musicalpi-piano-sheet-music-display-first-look/)  
 [Javascript version](https://www.leferguson.com/musicalpi-piano-sheet-music-display-javascript-version/)  
