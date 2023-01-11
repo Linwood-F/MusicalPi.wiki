@@ -271,7 +271,7 @@ If desirable install network monitoring:
 
 ```
 sudo apt install zabbix-agent
-sudo nano /etc/zabbix/zabbix_agent.conf  # modify as needed
+sudo nano /etc/zabbix/zabbix_agentd.conf  # modify as needed
 ```
 
 I used the following program to build playlists (which then also builds scripts for Home Assistant).  Before running it, you need to set up a couple more items: 
