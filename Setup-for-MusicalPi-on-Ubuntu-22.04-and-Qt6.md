@@ -270,8 +270,8 @@ You can put them on the dock bar by using the GUI, just long press (or right cli
 If desirable install network monitoring: 
 
 ```
-apt install zabbix-agent
-nano /etc/zabbix/zabbix-agent.conf  # modify as needed
+sudo apt install zabbix-agent
+sudo nano /etc/zabbix/zabbix_agent.conf  # modify as needed
 ```
 
 I used the following program to build playlists (which then also builds scripts for Home Assistant).  Before running it, you need to set up a couple more items: 
