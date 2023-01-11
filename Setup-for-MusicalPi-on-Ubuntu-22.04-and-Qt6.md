@@ -10,16 +10,17 @@ In this case I did all the development on the Hyper-V version because it was eas
 
 Note that in the below, the scripts can be copied and pasted as you go, but there are some replacements you should do first.  The simple way is to copy this entire script to a text editor and then replace as follows: 
 
-    MYACCT = your unix account (and in the CIFS section the file server account)
-    MYDOMAIN = your local DNS domain (if applicable, or use IP addresses) 
-    MYFILESERVER = the server name portion of the CIFS server
-    MYDISKDRIVE = the drive share name of your CIFS share 
-    MYWINDOWSACCT = Windows account for file share
-    MYSMBPASSWORD = password for file share
-    MYIPCIDR = IP Address desired (x.x.x.x/b)
-    MYROUTER = IP address of router 
-    MYETHERNET = Ethernet device name 
-
+```
+MYACCT = your unix account (and in the CIFS section the file server account)
+MYDOMAIN = your local DNS domain (if applicable, or use IP addresses) 
+MYFILESERVER = the server name portion of the CIFS server
+MYDISKDRIVE = the drive share name of your CIFS share 
+MYWINDOWSACCT = Windows account for file share
+MYSMBPASSWORD = password for file share
+MYIPCIDR = IP Address desired (x.x.x.x/b)
+MYROUTER = IP address of router 
+MYETHERNET = Ethernet device name 
+```
 
 **Load Ubuntu and Initial Install**
 
