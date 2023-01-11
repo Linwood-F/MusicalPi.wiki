@@ -38,21 +38,26 @@ MYETHERNET = Ethernet device name
 
 - After first boot, you can open a terminal window and use:
 
-        ip addr   # note address, update to static reservation if desired 
-        sudo apt install ssh 
+```
+ip addr   # note address, update to static reservation if desired 
+sudo apt install ssh 
+```
 
 - At this point you can do the rest of the configuration from ssh from a real computer if you prefer, or continue from the touchscreen and/or a keyboard plugged in.
 
 - Get to a shell prompt and run the following (you should not try to copy/paste the entire thing as some may prompt and will screw up the paste-in):
 
-        sudo apt update 
-        sudo apt dist-upgrade
-	sudo apt install -y libxcb-xinerama0    # required for installer from QT to even run
-
+```
+sudo apt update 
+sudo apt dist-upgrade
+sudo apt install -y libxcb-xinerama0    # required for installer from QT to even run
+```
 
 - Go to the QT site and download the installer, should be something like: qt-unified-linux-x64-4.5.1-online.run
 
--  chmod +x ./Downloads/qt-unified-linux-x64-4.5.1-online.run
+```
+chmod +x ./Downloads/qt-unified-linux-x64-4.5.1-online.run
+```
 
 - Run it.  You need an account on their site to download, it's free, do the open source options.
 
@@ -60,45 +65,49 @@ MYETHERNET = Ethernet device name
 
 - Now edit the file **/etc/apt/sources.list** and change all the lines containing **# deb-sec** to remove the comment character, so they are active (this is needed to download some of the items below).  
 
-        sudo apt install -y git cifs-utils    # the latter needed of calibre is on a windows system (smb could be used also)   
-        sudo apt install -y libasound2-dev  # needed for midi player ASLA sequencer 
-        sudo apt install -y libfontconfig1-dev libfreetype6-dev libx11-dev libxext-dev libxfixes-dev libxi-dev 
-        sudo apt install -y build-essential perl git  '^libxcb.*-dev' libx11-xcb-dev libglu1-mesa-dev libxrender-dev libxi-dev
-        sudo apt install -y libatspi2.0-dev libdbus-1-dev libxrender-dev libxcb1-dev libx11-xcb-dev libxcb-glx0-dev 
-        sudo apt install -y libsqlite3-dev sqlite3 sqlite libsqlite0-dev  cifs-utils libegl1-mesa-dev
-        sudo apt install -y cmake libjpeg-turbo8-dev libtiff5-dev 
-        sudo apt install -y libnss3-dev libboost-all-dev libcairo2-dev libqt6dbus6
-        sudo apt install -y libgirepository1.0-dev libgtk-3-dev libcurl4-openssl-dev  libopenjp2-7-dev liblcms2-dev
-        sudo apt autoremove 
-
+```
+sudo apt install -y git cifs-utils    # the latter needed of calibre is on a windows system (smb could be used also)   
+sudo apt install -y libasound2-dev  # needed for midi player ASLA sequencer 
+sudo apt install -y libfontconfig1-dev libfreetype6-dev libx11-dev libxext-dev libxfixes-dev libxi-dev 
+sudo apt install -y build-essential perl git  '^libxcb.*-dev' libx11-xcb-dev libglu1-mesa-dev libxrender-dev libxi-dev
+sudo apt install -y libatspi2.0-dev libdbus-1-dev libxrender-dev libxcb1-dev libx11-xcb-dev libxcb-glx0-dev 
+sudo apt install -y libsqlite3-dev sqlite3 sqlite libsqlite0-dev  cifs-utils libegl1-mesa-dev
+sudo apt install -y cmake libjpeg-turbo8-dev libtiff5-dev 
+sudo apt install -y libnss3-dev libboost-all-dev libcairo2-dev libqt6dbus6
+sudo apt install -y libgirepository1.0-dev libgtk-3-dev libcurl4-openssl-dev  libopenjp2-7-dev liblcms2-dev
+sudo apt autoremove 
+```
 
 - Change from network manager to netplan and hardcode the IP addresses (you do not HAVE to do this, but it makes management easier).  To do so use something like this (use ip link to get the ethernet device).  
 
-        sudo nano /etc/netplan/50-my-netplan.yaml
-        network:
-          version: 2
-          renderer: networkd
-          ethernets:
-            MYETHERNET:
-              dhcp4: false
-              addresses: [ MYIPCIDR/24 ]
-              routes:
-                - to: default
-                  via: MYROUTER
-              nameservers:
-                addresses: [ MYROUTER ]
-                search: [ MYDOMAIN.COM ]
+```
+sudo nano /etc/netplan/50-my-netplan.yaml
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    MYETHERNET:
+      dhcp4: false
+      addresses: [ MYIPCIDR/24 ]
+      routes:
+        - to: default
+          via: MYROUTER
+      nameservers:
+        addresses: [ MYROUTER ]
+        search: [ MYDOMAIN.COM ]
 
-        sudo mv /etc/netplan/01-network-manager-all.yaml /etc/netplan/01-network-manager-all.yaml.save
+sudo mv /etc/netplan/01-network-manager-all.yaml /etc/netplan/01-network-manager-all.yaml.save
  
         sudo netplan apply   # check for errors, you might have to do it twice 
 
 - The following commands update the lock screen, etc. : 
 
-        # Be sure you are not in root 
-        gsettings set org.gnome.desktop.screensaver lock-enabled false
-        gsettings set org.gnome.desktop.session idle-delay 1800
-        gsettings set org.gnome.settings-daemon.plugins.power sleep-inactive-ac-type 'nothing'
+```
+# Be sure you are not in root 
+gsettings set org.gnome.desktop.screensaver lock-enabled false
+gsettings set org.gnome.desktop.session idle-delay 1800
+gsettings set org.gnome.settings-daemon.plugins.power sleep-inactive-ac-type 'nothing'
+```
 
 - Do a reboot and make sure all this stuff works and it comes back up OK.
 
@@ -106,11 +115,13 @@ MYETHERNET = Ethernet device name
 
 - If you have Caibre on a windows system, set up a share for it.  This example points to a drive, and then lets the path be defined in the program; you could put to the explicit folder with Calibre in this as well, just adjust the code as appropriate for the path name.  This is not a terribly secure way to put in the password, but you can use other techniques if needed: 
 
+```
+sudo mkdir -p /mnt/MYFILESERVER/MYDISKDRIVE 
+sudo nano  /etc/fstab      # and add the line:   
+//MYFILESERVER.MYDOMAIN/MYDISKDRIVE /mnt/MYFILESERVER/MYDISKDRIVE cifs   vers=3.0,username=MYWINDOWSACCT,password=MYSMBPASSWORD,iocharset=utf8,uid=MYACCT,gid=MYACCT,nobrl 0 0
 
-        sudo mkdir -p /mnt/MYFILESERVER/MYDISKDRIVE 
-        sudo nano  /etc/fstab      # and add the line:   
-            //MYFILESERVER.MYDOMAIN/MYDISKDRIVE /mnt/MYFILESERVER/MYDISKDRIVE cifs   vers=3.0,username=MYWINDOWSACCT,password=MYSMBPASSWORD,iocharset=utf8,uid=MYACCT,gid=MYACCT,nobrl 0 0
-        sudo mount -a   # check for errors   
+sudo mount -a   # check for errors   
+```
 
 - The "nobrl" (No Byte Range Locking) is required for write access to the database. It is worth noting that concurrent write access to a SQLite database on a share is not recommended, and using the write feature may introduce a corruption risk to the shared database, especially if you update Calibre at the same instant MusicalPi updates it.  MusicalPi reduces that risk by holding the database open only for the instant it needs to write. 
 
@@ -118,40 +129,48 @@ MYETHERNET = Ethernet device name
 
 - You will need MidiFile, which is a project at Github at craigsapp/midifile, but I made some slight changes, so unless it has been updated, use my fork and branch as follows. The change is addition of two more logical functions for determining midi item types:
 
-        # if in root exit out to unprivileged mode
-        cd ~
-        git clone https://github.com/Linwood-F/midifile.git
-        cd midifile
-        git checkout addKeyTimeSignatures
-        make library 
+```
+# if in root exit out to unprivileged mode
+cd ~
+git clone https://github.com/Linwood-F/midifile.git
+cd midifile
+git checkout addKeyTimeSignatures
+make library 
+```
 
 - Next Poppler 
 
-	#Exit any sudo so this is a non-root ID
-	cd ~
-	git clone https://anongit.freedesktop.org/git/poppler/poppler.git
-	cd ~/poppler
-	mkdir build
-	cd build
-	cmake .. -G 'Unix Makefiles' -DCMAKE_INSTALL_PREFIX:path=/usr -DENABLE_QT6=TRUE -DENABLE_QT5=FALSE -DTESTDATADIR=../../poppler_test/test -DCMAKE_PREFIX_PATH=/home/ferguson/Qt/6.4.2/gcc_64
-	make 
-	sudo make install 
+```
+#Exit any sudo so this is a non-root ID
+cd ~
+git clone https://anongit.freedesktop.org/git/poppler/poppler.git
+cd ~/poppler
+mkdir build
+cd build
+cmake .. -G 'Unix Makefiles' -DCMAKE_INSTALL_PREFIX:path=/usr -DENABLE_QT6=TRUE -DENABLE_QT5=FALSE -DTESTDATADIR=../../poppler_test/test -DCMAKE_PREFIX_PATH=/home/ferguson/Qt/6.4.2/gcc_64
+make 
+sudo make install 
+```
 
 - If you are using a development system, you may want to copy software from there to this system.  If not, you can just clone the git repository to this system and build directly.  Or if you fork my release, you can clone that.  We pulled this down earlier, so let's build: 
 
-        #Be sure you are not in root 
-        cd ~
-        git clone https://github.com/Linwood-F/MusicalPi.git
-        cd ~/MusicalPi
-        ../Qt/6.4.2/gcc_64/bin/qmake
-        make 
+```
+#Be sure you are not in root 
+cd ~
+git clone https://github.com/Linwood-F/MusicalPi.git
+cd ~/MusicalPi
+../Qt/6.4.2/gcc_64/bin/qmake
+make 
+```
 
 - If you want it, enable remote access (these seem to obviate changes in settings/sharing, not sure why):  
 
-	sudo apt install -y xrdp
-	sudo systemctl status xrdp   # check running
-	sudo adduser xrdp ssl-cert
-	sudo systemctl restart xrdp
+```
+sudo apt install -y xrdp
+sudo systemctl status xrdp   # check running
+sudo adduser xrdp ssl-cert
+sudo systemctl restart xrdp
+```
 
 **Kodi and Pianodisc music** 
 
@@ -163,7 +182,9 @@ If using Kodi for Pianodisc music, where one channel is encoded midi and one is 
 
 Install KODI for pianodisc music (if you plan to use it): 
 
+```
 	sudo apt install kodi 
+```
 
 If using Kodi, I also suggest (Note: Kodi seems to hang with RDP for reasons unclear): 
 
@@ -195,43 +216,49 @@ If using Kodi, I also suggest (Note: Kodi seems to hang with RDP for reasons unc
 
 Create the desktop entries for Musical Pi:  
 
-    mkdir -p ~/.local/share/applications
-    mkdir -p ~/.config/autostart
+```
+mkdir -p ~/.local/share/applications
+mkdir -p ~/.config/autostart
 
-    cat << [EOF] > ~/.local/share/applications/startMusicalPi.desktop
-    [Desktop Entry]
-    Type=Application
-    Path=$PWD/MusicalPi_Kit
-    Exec=$PWD/MusicalPi_Kit/MusicalPi
-    X-MATE-Autostart-enabled=true
-    Name=MusicalPi
-    Comment=Sheet Music Reader
-    Icon=$PWD/MusicalPi/MusicalPi.gif
-    Categories=Utility
-    [EOF]
+cat << [EOF] > ~/.local/share/applications/startMusicalPi.desktop
+[Desktop Entry]
+Type=Application
+Path=$PWD/MusicalPi_Kit
+Exec=$PWD/MusicalPi_Kit/MusicalPi
+X-MATE-Autostart-enabled=true
+Name=MusicalPi
+Comment=Sheet Music Reader
+Icon=$PWD/MusicalPi/MusicalPi.gif
+Categories=Utility
+[EOF]
+```
 
 This should put the program as an application (we'll autostart in a minute). 
 
 Do the same for Kodi.  Kodi might already be there, delete it from the GUI if so.  
 
-    cat << [EOF] > ~/.local/share/applications/startKodi.desktop
-    [Desktop Entry]
-    Type=Application
-    Exec=/usr/bin/kodi
-    Name=Kodi
-    Comment=Kodi Pianodisk Player
-    Categories=Utility
-    Icon=/usr/share/icons/hicolor/48x48/apps/kodi.png
-    [EOF] 
+```
+cat << [EOF] > ~/.local/share/applications/startKodi.desktop
+[Desktop Entry]
+Type=Application
+Exec=/usr/bin/kodi
+Name=Kodi
+Comment=Kodi Pianodisk Player
+Categories=Utility
+Icon=/usr/share/icons/hicolor/48x48/apps/kodi.png
+[EOF] 
+```
 
 Get rid of the system version (will this come back?): sudo rm /usr/share/applications/kodi.desktop
 
 The above put the items in as applications, now set as executable, and auto-start. 
 
-    chmod +x  ~/.local/share/applications/startMusicalPi.desktop
-    chmod +x  ~/.local/share/applications/startKodi.desktop
-    ln ~/.local/share/applications/startMusicalPi.desktop  ~/.config/autostart/MusicalPi.desktop
-    ln ~/.local/share/applications/startKodi.desktop       ~/.config/autostart/Kodi.desktop
+```
+chmod +x  ~/.local/share/applications/startMusicalPi.desktop
+chmod +x  ~/.local/share/applications/startKodi.desktop
+ln ~/.local/share/applications/startMusicalPi.desktop  ~/.config/autostart/MusicalPi.desktop
+ln ~/.local/share/applications/startKodi.desktop       ~/.config/autostart/Kodi.desktop
+```
 
 You can put them on the dock bar by using the GUI, just long press (or right click) on Kodi and MusicalPi and "Add to favorites". 
 
@@ -241,16 +268,18 @@ You can put them on the dock bar by using the GUI, just long press (or right cli
 
 If desirable install network monitoring: 
 
-	apt install zabbix-agent
-	nano /etc/zabbix/zabbix-agent.conf  # modify as needed
-
+```
+apt install zabbix-agent
+nano /etc/zabbix/zabbix-agent.conf  # modify as needed
+```
 
 I used the following program to build playlists (which then also builds scripts for Home Assistant).  Before running it, you need to set up a couple more items: 
 
+```
 sudo apt install sqlite3 libdbd-sqlite3-perl
 
-    #!/usr/bin/perl -w
-    
+#!/usr/bin/perl -w
+  
     use strict;
     use warnings;
     use Data::Dumper;
@@ -314,7 +343,7 @@ sudo apt install sqlite3 libdbd-sqlite3-perl
       }
     
     $dbh->disconnect();
-
+```
 
 
 **Home Assistant and Remote Control**
