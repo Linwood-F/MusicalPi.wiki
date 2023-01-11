@@ -94,10 +94,10 @@ Note that in the below, the scripts can be copied and pasted as you go, but ther
 
 - The following commands update the lock screen, etc. : 
 
-    # Be sure you are not in root 
-    gsettings set org.gnome.desktop.screensaver lock-enabled false
-    gsettings set org.gnome.desktop.session idle-delay 1800
-    gsettings set org.gnome.settings-daemon.plugins.power sleep-inactive-ac-type 'nothing'
+        # Be sure you are not in root 
+        gsettings set org.gnome.desktop.screensaver lock-enabled false
+        gsettings set org.gnome.desktop.session idle-delay 1800
+        gsettings set org.gnome.settings-daemon.plugins.power sleep-inactive-ac-type 'nothing'
 
 - Do a reboot and make sure all this stuff works and it comes back up OK.
 
