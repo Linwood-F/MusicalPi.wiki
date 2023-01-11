@@ -128,7 +128,7 @@ Note that in the below, the scripts can be copied and pasted as you go, but ther
 
 - Next Poppler 
 
-	# Exit any sudo so this is a non-root ID
+	#Exit any sudo so this is a non-root ID
 	cd ~
 	git clone https://anongit.freedesktop.org/git/poppler/poppler.git
 	cd ~/poppler
