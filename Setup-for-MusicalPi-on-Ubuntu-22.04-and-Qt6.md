@@ -361,3 +361,42 @@ I finally ended up with good ole Kodi, and MediaMonkey (beta 5.0). I had been us
 
 Anyway, the above has been modified a bit to include Kodi in it, for that reason, and remove Rhythmbox.
 
+**Update 9/29/2026 - Music Assistant & Squeezelite**
+
+Squeezelite installed using Ubuntu package squeezelite-pulseaudio.
+
+Disabled the packaged system-wide squeezelite service because audio is managed by the logged-in ferguson user's PipeWire/PulseAudio session.
+
+Squeezelite instead runs as the auto logged in user systemd user service and outputs to:
+
+alsa_output.usb-Google_USB-C_to_3.5mm-Headphone_Adapter_FLK71002052020A79W046ED-00.analog-stereo
+
+mkdir -p ~/.config/systemd/user
+nano ~/.config/systemd/user/squeezelite.service
+
+    [Unit]
+    Description=Squeezelite Music Assistant Player
+    After=pipewire.service pipewire-pulse.service
+    Wants=pipewire.service pipewire-pulse.service
+    
+    [Service]
+    ExecStart=/usr/bin/squeezelite -n Piano -o alsa_output.usb-Google_USB-C_to_3.5mm-Headphone_Adapter_FLK71002052020A79W046ED-00.analog-stereo
+    Restart=on-failure
+    RestartSec=5
+    
+    [Install]
+    WantedBy=default.target
+
+
+Got RDP working by setting the keyright (Passwords / Seahorse) to a blank password, then forcing in the actual passwords with 
+
+    sudo -u ferguson \
+      XDG_RUNTIME_DIR=/run/user/1000 \
+      DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus \
+      grdctl rdp set-credentials myusername 'MY-RDP-PASSWORD'
+
+Also set the system volume for this path to 100% (and control it in Music Assistant): 
+
+    wpctl set-volume @DEFAULT_AUDIO_SINK@ 1.00
+
+That is sticky and survives reboots. 
