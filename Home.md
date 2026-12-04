@@ -6,7 +6,7 @@ These instructions are a trip through time.  The first are for a real rPi versio
 
 [Setup for MusicalPi on Ubuntu 22.04 and Qt6](https://github.com/Linwood-F/MusicalPi/wiki/Setup-for-MusicalPi-on-Ubuntu-22.04-and-Qt6)
 
-[Build on Ubuntu 24.04 and QT6, lose custom setups (mostlyh)](https://github.com/Linwood-F/MusicalPi/wiki/Ubuntu-24.04.04-and-QT6-setup-on-Intel-NUC)
+[Build on Ubuntu 24.04 and QT6, lose custom setups (mostly)](https://github.com/Linwood-F/MusicalPi/wiki/Ubuntu-24.04.04-and-QT6-setup-on-Intel-NUC)
 
 
 These are blog postings that describe the thought process and investigation that led to this project (these are also quite historic, the latest probably in the 2017 range): 
